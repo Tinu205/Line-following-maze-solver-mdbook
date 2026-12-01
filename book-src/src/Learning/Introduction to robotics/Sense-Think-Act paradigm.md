@@ -28,7 +28,7 @@ This is a loop: sensing informs thinking, and thinking guides acting. Then the r
 ## Example: Our Line Follower
 
 - **Sense:** the IR sensors read the floor and say where the black line is.
-- **Think:** the PID controller works out how much to steer, and LSRB decides which way to go at a junction.
+- **Think:** the PD controller works out how much to steer, and LSRB decides which way to go at a junction.
 - **Act:** the motors speed up or slow down, so the bot turns toward the line.
 
 This happens hundreds of times every second!

@@ -38,7 +38,7 @@ You do not have to finish all of Learning before Task 1. Each Task Brief links t
 | [Task 2: Introduction to Arduino](Tasks/Task_2/Brief.md) | Digital and analog I/O, Serial Communication and PWM with the Arduino Nano. |
 | [Task 3: Understanding the Bot](Tasks/Task_3/Brief.md) | Read the IR sensors and drive the motors on real hardware. |
 | [Task 4: Bang-Bang Line Following and P Controller](Tasks/Task_4/Brief.md) | Make the bot follow a line, first with bang-bang, then with a P controller. |
-| [Task 5: PD / PID Control](Tasks/Task_5/Brief.md) | Add the D term (and optionally I) for smoother line following. |
+| [Task 5: PD Control](Tasks/Task_5/Brief.md) | Add the D term for smoother line following. |
 | [Task 6: LSRB / RSLB Maze Logic](Tasks/Task_6/Brief.md) | Handle junctions with priority rules so the bot can navigate a maze. |
 
 Every task has a **Brief** (what you are building) and an **Assignment** (what to submit and how).

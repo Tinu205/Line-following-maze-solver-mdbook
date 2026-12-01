@@ -29,4 +29,4 @@ Here are the various paths that a robot can follow.
 - **Speed** of each wheel is set with PWM (`analogWrite`, 0 to 255). Equal speeds go straight; the bigger the *difference* in speeds, the sharper the curve.
 - **Direction** of each wheel is set with the driver's direction pins (the truth table is on the [Motors and Motor Drivers](Motors%20and%20Motor%20Drivers.md) page).
 
-This is exactly how PID steers the line follower: it slows one wheel and speeds up the other by a small amount, over and over. At a junction, the bot uses a **pivot** to turn on the spot.
+This is exactly how the PD controller steers the line follower: it slows one wheel and speeds up the other by a small amount, over and over. At a junction, the bot uses a **pivot** to turn on the spot.

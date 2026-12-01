@@ -24,7 +24,7 @@ Every robot, from a toy to a factory machine, is built from a few key parts. Her
 </div>
 
 - The controller is the robot's brain. It reads the sensors, decides what to do, and tells the actuators.
-- **In our bot:** the **Arduino Nano**, running our PID and LSRB code.
+- **In our bot:** the **Arduino Nano**, running our PD and LSRB code.
 
 **4. Power Supply**
 

@@ -1,6 +1,6 @@
 ## The Full Picture
 
-You've now met every piece separately: PID keeps the bot centered on a straight stretch of line, and LSRB decides which way to go at a junction. This page puts both together into one piece of pseudocode, the actual shape of the logic your bot will run, over and over, until it finishes the maze.
+You've now met every piece separately: a PD controller (the P and D parts from the [PID controller](PID%20controller.md) page) keeps the bot centered on a straight stretch of line, and LSRB decides which way to go at a junction. This page puts both together into one piece of pseudocode, the actual shape of the logic your bot will run, over and over, until it finishes the maze.
 
 *Pseudocode* means "code written for humans". It isn't real Arduino code, but it shows the steps clearly so you can turn it into real code later.
 
@@ -79,7 +79,7 @@ function decide_and_turn(left_open, straight_open, right_open):
     if left_open:
         turn(LEFT)
     else if straight_open:
-        // keep going, PID will drive the bot onward
+        // keep going, PD will drive the bot onward
     else if right_open:
         turn(RIGHT)
     else:
@@ -103,21 +103,18 @@ function turn(direction):
         keep spinning
 
     stop spinning
-    integral = 0                                // old errors mean nothing now
-    previous_error = 0
+    previous_error = 0                          // old errors mean nothing now
 ```
 
 Without phase 1, the middle sensor would still be sitting on the old line and the bot would think the turn was already done. For `BACK` (a U-turn), the same two phases work: the bot spins until it finds the line behind it.
 
-## Step 5: Follow The Line With PID
+## Step 5: Follow The Line With PD
 
-When there is no junction, PID does the steering, every cycle:
+When there is no junction, the PD controller does the steering, every cycle:
 
 ```
-correction = Kp * error + Ki * integral + Kd * (error - previous_error)
+correction = Kp * error + Kd * (error - previous_error)
 
-integral = integral + error
-integral = constrain(integral, -100, 100)   // limit it, see the note below
 previous_error = error
 
 leftMotorSpeed  = baseSpeed + correction    // line on the right (error > 0): left speeds up
@@ -131,7 +128,7 @@ Check it with numbers: `baseSpeed = 150`, `Kp = 10`, `error = 2` (line far right
 
 `constrain(x, 0, 255)` means "if x is below 0 use 0, if above 255 use 255". Without it, a big correction could give a speed like 300 or -40, which the motor driver can't use.
 
-**A word about the integral:** the `I` term keeps adding up error. If the bot is stuck off the line for a while, the total can grow huge (this is called *integral windup*) and the bot will then overreact. That's why we limit it with `constrain`, and why most line followers use a tiny `Ki`, or even `Ki = 0` (so it is simply PD control). Start with `Ki = 0`.
+**Why no I term?** The [PID controller](PID%20controller.md) page also teaches the I (Integral) part. Our bot doesn't need it: P and D already keep it on the line, and the I term mostly causes trouble (it can build up while the bot turns or loses the line, then make it overreact). So on our bot we use just **PD**.
 
 ## Step 6: Loop Until The End
 
@@ -143,7 +140,7 @@ loop forever:
         creep, look again, check for the end square
         decide with LSRB and turn            // Steps 3 and 4
     else:
-        steer with PID                       // Step 5
+        steer with PD                        // Step 5
 ```
 
 That's the whole algorithm. The gentlest wobble correction and a full maze turn both come from running these same steps again and again. When the bot sees the solid black square, it stops: maze solved!

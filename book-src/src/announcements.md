@@ -114,7 +114,7 @@ html.light .tl-wrap, html.rust .tl-wrap { --tl-done: #4353c9; --tl-live: #9a7300
       text: "Implement a bang-bang line follower, then a P controller, and compare the two.",
       link: "Tasks/Task_4/Brief.html" },
     { name: "Task 5", start: "2027-10-06", end: "2027-10-12",
-      text: "Extend the P controller into PD (and optionally full PID) for smoother line following.",
+      text: "Extend the P controller into a PD controller for smoother line following.",
       link: "Tasks/Task_5/Brief.html" },
     { name: "Task 6", start: "2027-10-13", end: "2027-10-19",
       text: "LSRB / RSLB Maze Logic: implement junction-priority logic so the bot can navigate a maze.",
