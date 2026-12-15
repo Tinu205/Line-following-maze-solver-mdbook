@@ -19,6 +19,110 @@ Same simulator, new skill: instead of just reading and running code, you're wiri
 4. **Potentiometer-controlled brightness** (analog input) — read a potentiometer with `analogRead()` and use that value to set the LED's brightness in real time.
 >The video demonstration should contain both cranking up and down of the brightness.
 
+## Starter code
+
+Each sketch below is a starting point. Copy it into Velxio, wire the circuit, then fill in every line marked `TODO`.
+
+### 1. Traffic Light
+
+```cpp
+// Task 2.1: Traffic Light
+// Change these pin numbers to match how you wired your LEDs in Velxio.
+const int RED_PIN    = 4;
+const int YELLOW_PIN = 3;
+const int GREEN_PIN  = 2;
+
+const int HOLD_MS = 100;    // how long each light stays on (in milliseconds)
+
+void setup() {
+  // TODO: set RED_PIN, YELLOW_PIN and GREEN_PIN as OUTPUT using pinMode()
+}
+
+void loop() {
+  // TODO: turn RED on (and the other two off), then wait HOLD_MS
+
+  // TODO: turn YELLOW on (and the other two off), then wait HOLD_MS
+
+  // TODO: turn GREEN on (and the other two off), then wait HOLD_MS
+}
+```
+
+### 2. LED on command
+
+Reading text from the Serial Monitor is done for you. You only need to decide what to do with the command.
+
+```cpp
+// Task 2.2: LED on command
+const int LED_PIN = 13;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Type ON or OFF and press Enter");
+}
+
+void loop() {
+  // Has the user typed something in the Serial Monitor?
+  if (Serial.available() > 0) {
+    String cmd = Serial.readStringUntil('\n');   // read everything up to Enter
+    cmd.trim();                                  // remove spaces and the Enter key
+    cmd.toUpperCase();                           // so "on", "On" and "ON" all work
+
+    // TODO: if cmd == "ON",  turn the LED on  and print "LED is ON"
+    // TODO: else if cmd == "OFF", turn the LED off and print "LED is OFF"
+    // TODO: else print "Unknown command"
+  }
+}
+```
+
+### 3. LED brightness
+
+```cpp
+// Task 2.3: LED brightness (PWM)
+const int LED_PIN = 9;      // must be a PWM pin (marked ~ on the board)
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  // TODO: fade UP: a for loop where brightness goes from 0 to 255,
+  //       calling analogWrite(LED_PIN, brightness) and delay(5) each time
+
+  // TODO: fade DOWN: a for loop where brightness goes from 255 back to 0
+}
+```
+
+### 4. Potentiometer-controlled brightness
+
+```cpp
+// Task 2.4: Potentiometer-controlled brightness
+const int POT_PIN = A0;     // middle leg of the potentiometer
+const int LED_PIN = 9;      // must be a PWM pin (marked ~ on the board)
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  // TODO: read the potentiometer with analogRead(POT_PIN)   -> a number from 0 to 1023
+  int potValue = 0;
+
+  // TODO: turn 0..1023 into a brightness of 0..255
+  //       hint: map(potValue, 0, 1023, 0, 255)
+  int brightness = 0;
+
+  // TODO: set the LED with analogWrite(LED_PIN, brightness)
+
+  Serial.print("pot: ");
+  Serial.print(potValue);
+  Serial.print("   brightness: ");
+  Serial.println(brightness);
+  delay(50);
+}
+```
+
 ## How to record your video
 
 For each sub-task, record one short screen capture (30–60 seconds), such that the following are visible:

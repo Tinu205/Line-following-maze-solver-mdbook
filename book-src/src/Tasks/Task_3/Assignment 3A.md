@@ -11,6 +11,30 @@ Your bot's IR sensor array gives you a stream of analog values, exactly like the
 1. Wire up the IR sensor array to your Arduino's analog pins.
 2. Read each sensor with `analogRead()` and print all the values to the Serial Monitor in a loop, so the numbers update live as you move the sensor array over different surfaces (black line vs. white floor).
 
+## Starter code
+
+```cpp
+// Task 3A: Reading the IR sensor array
+// S0 is the far-left sensor, S4 is the far-right sensor.
+const int sensorPins[5] = {A0, A1, A2, A3, A4};
+
+void setup() {
+  Serial.begin(115200);     // set the Serial Monitor to 115200 baud too!
+}
+
+void loop() {
+  // TODO: use a for loop (i = 0 to 4) to:
+  //         1. read sensor i with analogRead(sensorPins[i])
+  //         2. print the value
+  //         3. print a tab ('\t') so the numbers line up in columns
+
+  Serial.println();         // start a new line after all five numbers
+  delay(100);               // 10 readings per second is easy to read
+}
+```
+
+**Before you finish: find your threshold.** Hold the sensor array over the black line and write down the numbers, then do the same over the white floor. Pick a number halfway between them. That number is your `THRESHOLD`: anything below it means "black line". You will need it in Tasks 4, 5 and 6.
+
 ## Submission
 
 Record a single screen-capture video showing:
