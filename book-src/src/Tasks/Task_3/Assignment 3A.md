@@ -19,7 +19,7 @@ Your bot's IR sensor array gives you a stream of analog values, exactly like the
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
 
 void setup() {
-  Serial.begin(115200);     // set the Serial Monitor to 115200 baud too!
+  Serial.begin(115200);   
 }
 
 void loop() {
@@ -28,8 +28,8 @@ void loop() {
   //         2. print the value
   //         3. print a tab ('\t') so the numbers line up in columns
 
-  Serial.println();         // start a new line after all five numbers
-  delay(100);               // 10 readings per second is easy to read
+  Serial.println();        
+  delay(100);               
 }
 ```
 

@@ -18,26 +18,22 @@ This sketch also lets you **tune while the bot runs**: open the Serial Monitor (
 // ======================================================================
 //  HARDWARE SECTION: ready to use, you don't need to change this part
 // ======================================================================
-const int PWMA = 9, AIN1 = 7, AIN2 = 8;    // RIGHT motor (driver channel A)
-const int PWMB = 3, BIN1 = 5, BIN2 = 4;    // LEFT motor  (driver channel B)
-const int STBY = 6;                        // motor driver ON/OFF switch (HIGH = on)
+const int PWMA = 9, AIN1 = 7, AIN2 = 8;    
+const int PWMB = 3, BIN1 = 5, BIN2 = 4;    
+const int STBY = 6;                        
 
-// S0 (far left) ... S4 (far right)
+
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
-// Position of each sensor. The outer sensors get bigger numbers, so the bot
-// reacts harder when the line is far off. (Same idea as the -2..+2 weights in
-// Putting It Together, just stronger at the edges.)
 const int weights[5]    = {-7, -2, 0, 2, 7};
-// Black line reads LOW, white floor reads HIGH. Use the black/white readings
-// you wrote down in Task 3A to pick this number (halfway between them).
-const int THRESHOLD     = 700;
 
-#define DEBUG_MODE false   // true = motors stay OFF (safe for testing on your desk)
+const int THRESHOLD     = 0;
 
-int  raw[5];               // raw sensor readings (0..1023)
-bool onLine[5];            // true if that sensor sees the black line
-int  count   = 0;          // how many sensors see the line
-int  lineSum = 0;          // total of the weights of the sensors that see the line
+#define DEBUG_MODE false   
+
+int  raw[5];               
+bool onLine[5];            
+int  count   = 0;          
+int  lineSum = 0;          
 
 // speed: -255 (full backward) ... 0 (stop) ... +255 (full forward)
 void setMotor(int pwm, int in1, int in2, int speed) {
@@ -97,19 +93,13 @@ void setupHardware() {
 //  LIVE TUNING: change Kp, Kd and speed from the Serial Monitor
 //  without uploading again. Type e.g.  p25  d40  b100  m160  x
 // ======================================================================
-float Kp        = 30.0;    // start with the best Kp you found in Task 4
+float Kp        = 0.0;    // start with the best Kp you found in Task 4
 float Kd        = 0.0;     // start at 0, then raise it step by step
-int   baseSpeed = 90;
+int   baseSpeed = 40;
 int   maxSpeed  = 150;
-bool  running   = true;    // 'x' stops / starts the motors
+bool  running   = true;   
 
-void printSettings() {
-  Serial.print("Kp="); Serial.print(Kp);
-  Serial.print(" Kd="); Serial.print(Kd);
-  Serial.print(" base="); Serial.print(baseSpeed);
-  Serial.print(" max="); Serial.print(maxSpeed);
-  Serial.println(running ? " RUNNING" : " STOPPED");
-}
+
 
 void handleSerial() {
   if (!Serial.available()) return;
@@ -128,16 +118,11 @@ void handleSerial() {
   printSettings();
 }
 
-// ======================================================================
-//  YOUR PART: PD controller
-// ======================================================================
 float error = 0, lastError = 0, derivative = 0;
 
 void setup() {
   setupHardware();
   Serial.setTimeout(20);
-  Serial.println("Commands: p25  d40  b100  m160  x(start/stop)");
-  printSettings();
   delay(2000);             // 2 seconds to put the bot on the line
 }
 

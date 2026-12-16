@@ -22,13 +22,11 @@ Move 1 is done for you as an example. A **hard** turn is the same as a **pivot**
 ```cpp
 // Task 3B: Basic Movement
 // ---------- Pins: how our bot is wired ----------
-const int PWMA = 9, AIN1 = 7, AIN2 = 8;    // RIGHT motor (driver channel A)
-const int PWMB = 3, BIN1 = 5, BIN2 = 4;    // LEFT motor  (driver channel B)
+const int PWMA = 9, AIN1 = 7, AIN2 = 8;    // RIGHT motor 
+const int PWMB = 3, BIN1 = 5, BIN2 = 4;    // LEFT motor  
 const int STBY = 6;                        // motor driver ON/OFF switch (HIGH = on)
 
-#define DEBUG_MODE false   // true = motors stay OFF (safe for testing on your desk)
-
-// ---------- Motor helpers (ready to use, no need to change) ----------
+#define DEBUG_MODE false   // true = motors stay OFF 
 
 // speed: -255 (full backward) ... 0 (stop) ... +255 (full forward)
 void setMotor(int pwm, int in1, int in2, int speed) {

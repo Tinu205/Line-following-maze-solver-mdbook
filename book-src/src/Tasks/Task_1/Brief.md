@@ -5,7 +5,7 @@
 </div>
 
 
-**Duration:** 2 weeks
+**Duration:** 1 week
 
 ## Brief
 

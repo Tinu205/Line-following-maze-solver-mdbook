@@ -26,28 +26,26 @@ Set `THRESHOLD` to the number you found in Task 3A.
 // ======================================================================
 //  HARDWARE SECTION: ready to use, you don't need to change this part
 // ======================================================================
-const int PWMA = 9, AIN1 = 7, AIN2 = 8;    // RIGHT motor (driver channel A)
-const int PWMB = 3, BIN1 = 5, BIN2 = 4;    // LEFT motor  (driver channel B)
-const int STBY = 6;                        // motor driver ON/OFF switch (HIGH = on)
+const int PWMA = 9, AIN1 = 7, AIN2 = 8;    
+const int PWMB = 3, BIN1 = 5, BIN2 = 4;    
+const int STBY = 6;                        
 
-// S0 (far left) ... S4 (far right)
+
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
-// Position of each sensor. The outer sensors get bigger numbers, so the bot
-// reacts harder when the line is far off. (Same idea as the -2..+2 weights in
-// Putting It Together, just stronger at the edges.)
+
 const int weights[5]    = {-7, -2, 0, 2, 7};
 // Black line reads LOW, white floor reads HIGH. Use the black/white readings
 // you wrote down in Task 3A to pick this number (halfway between them).
-const int THRESHOLD     = 700;
+const int THRESHOLD     = 0;
 
-#define DEBUG_MODE false   // true = motors stay OFF (safe for testing on your desk)
+#define DEBUG_MODE false   
 
 int  raw[5];               // raw sensor readings (0..1023)
 bool onLine[5];            // true if that sensor sees the black line
 int  count   = 0;          // how many sensors see the line
 int  lineSum = 0;          // total of the weights of the sensors that see the line
 
-// speed: -255 (full backward) ... 0 (stop) ... +255 (full forward)
+
 void setMotor(int pwm, int in1, int in2, int speed) {
   speed = constrain(speed, -255, 255);
   digitalWrite(in1, speed >= 0 ? HIGH : LOW);
@@ -84,14 +82,6 @@ void readSensors() {
   }
 }
 
-// Prints the readings, e.g.  "RAW: 845 312 290 830 851 | 01100"
-void printSensors() {
-  Serial.print("RAW: ");
-  for (int i = 0; i < 5; i++) { Serial.print(raw[i]); Serial.print('\t'); }
-  Serial.print("| ");
-  for (int i = 0; i < 5; i++) Serial.print(onLine[i] ? '1' : '0');
-  Serial.println();
-}
 
 void setupHardware() {
   pinMode(PWMA, OUTPUT); pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT);
@@ -137,26 +127,22 @@ void loop() {
 // ======================================================================
 //  HARDWARE SECTION: ready to use, you don't need to change this part
 // ======================================================================
-const int PWMA = 9, AIN1 = 7, AIN2 = 8;    // RIGHT motor (driver channel A)
-const int PWMB = 3, BIN1 = 5, BIN2 = 4;    // LEFT motor  (driver channel B)
-const int STBY = 6;                        // motor driver ON/OFF switch (HIGH = on)
+const int PWMA = 9, AIN1 = 7, AIN2 = 8;   
+const int PWMB = 3, BIN1 = 5, BIN2 = 4;  
+const int STBY = 6;                       
 
-// S0 (far left) ... S4 (far right)
+
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
-// Position of each sensor. The outer sensors get bigger numbers, so the bot
-// reacts harder when the line is far off. (Same idea as the -2..+2 weights in
-// Putting It Together, just stronger at the edges.)
+
 const int weights[5]    = {-7, -2, 0, 2, 7};
-// Black line reads LOW, white floor reads HIGH. Use the black/white readings
-// you wrote down in Task 3A to pick this number (halfway between them).
-const int THRESHOLD     = 700;
 
-#define DEBUG_MODE false   // true = motors stay OFF (safe for testing on your desk)
+const int THRESHOLD     = 0;
 
-int  raw[5];               // raw sensor readings (0..1023)
-bool onLine[5];            // true if that sensor sees the black line
-int  count   = 0;          // how many sensors see the line
-int  lineSum = 0;          // total of the weights of the sensors that see the line
+#define DEBUG_MODE false   
+int  raw[5];               
+bool onLine[5];           
+int  count   = 0;          
+int  lineSum = 0;          
 
 // speed: -255 (full backward) ... 0 (stop) ... +255 (full forward)
 void setMotor(int pwm, int in1, int in2, int speed) {
@@ -195,28 +181,21 @@ void readSensors() {
   }
 }
 
-// Prints the readings, e.g.  "RAW: 845 312 290 830 851 | 01100"
-void printSensors() {
-  Serial.print("RAW: ");
-  for (int i = 0; i < 5; i++) { Serial.print(raw[i]); Serial.print('\t'); }
-  Serial.print("| ");
-  for (int i = 0; i < 5; i++) Serial.print(onLine[i] ? '1' : '0');
-  Serial.println();
-}
+
 
 void setupHardware() {
   pinMode(PWMA, OUTPUT); pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT);
   pinMode(PWMB, OUTPUT); pinMode(BIN1, OUTPUT); pinMode(BIN2, OUTPUT);
   pinMode(STBY, OUTPUT);
-  digitalWrite(STBY, DEBUG_MODE ? LOW : HIGH);  // switch the motor driver on
-  Serial.begin(115200);                         // Serial Monitor: 115200 baud
+  digitalWrite(STBY, DEBUG_MODE ? LOW : HIGH);  
+  Serial.begin(115200);                         
 }
 
 // ======================================================================
 //  YOUR PART: P controller
 // ======================================================================
-float Kp        = 10.0;    // try 10, 20, 30, 40 ... and watch what changes
-int   baseSpeed = 90;      // speed when the bot is centred on the line
+float Kp        = 0.0;    // try 10, 20, 30, 40 ... and watch what changes
+int   baseSpeed = 50;      // speed when the bot is centred on the line
 int   maxSpeed  = 150;     // fastest any wheel is allowed to go
 
 float error     = 0;
