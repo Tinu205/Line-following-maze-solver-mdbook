@@ -1,7 +1,7 @@
 # Task 2: Introduction to Arduino
 
 <div style="text-align:center;">
-    <img src="../../Assets/Gifs/arduino_interface.gif" width="450">
+    <img src="../../Assets/Gifs/arduino_interface.gif" width="300">
 </div>
 
 **Duration:** 1 week

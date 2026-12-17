@@ -1,7 +1,7 @@
 # Task 1: Assignment
 
 <div style="text-align:center;">
-    <img src="../../Assets/Images/mascot_assignment.png" alt="The robot mascot writing at a desk" width="220">
+    <img src="../../Assets/Images/mascot_assignment.png" alt="The robot mascot writing at a desk" width="300">
 </div>
 
 Hello young competitors, we've officially entered the competition phase. From now on you'll be given tasks, and you'll have to communicate with your teammates to solve them efficiently. Let's get started.
