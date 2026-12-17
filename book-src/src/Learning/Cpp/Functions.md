@@ -1,5 +1,9 @@
 # Functions
 
+<div style="text-align:center;">
+    <img src="../../Assets/Images/mascot_functions.png" alt="The robot mascot pulling the lever of a square() machine: 7 goes in the top and 49 comes out" width="350">
+</div>
+
 ## Why Do We Need Functions?
 
 Say your program needs to square a few numbers:

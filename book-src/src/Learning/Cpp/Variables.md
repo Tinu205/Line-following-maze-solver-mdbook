@@ -1,12 +1,12 @@
 # Variables & Data Types
 
+<div style="text-align:center;">
+    <img src="../../Assets/Images/mascot_variables.png" alt="The robot mascot packing three labelled boxes: int age holds 14, double height holds 1.52, string name holds Meera" width="500">
+</div>
+
 In our home we have separate boxes to store different items. In the same way, a program deals with lots of different kinds of data. Say we're writing code to collect the name and age of every student in a class. We need a place to store the names and ages separately, and that's where variables come in.
 
 A variable is a labelled box in the computer's memory. You tell C++ what kind of thing the box holds, give it a name, and put a value in.
-
-<div style="text-align: center;">
-    <img src="../../Assets/Images/variables.png" width="450">
-</div>
 
 ```cpp
 int age = 14;            // whole number
@@ -114,7 +114,7 @@ Enter your name: Meera
 Your name is Meera
 ```
 
-> `cin >> name` reads only **one word**, up to the first space. If you type `Meera Rao`, `name` will hold just `Meera`. To read a whole line, use `getline(cin, name);` instead.
+> `cin >> name` reads only **one word**, up to the first space. If you type `Meera Rao`, `name` will hold just `Meera`. To read a whole line, use `getline(name, sizeofcharacter);` instead.
 
 >**Try it yourself** write a program that asks for your name and your age, then prints a sentence using both. Try it in the [Programiz online compiler](https://www.programiz.com/cpp-programming/online-compiler/), then compare it with a friend's.
 

@@ -1,5 +1,9 @@
 # Loops
 
+<div style="text-align:center;">
+    <img src="../../Assets/Images/mascot_loops.png" alt="The robot mascot driving laps around a track, waving at a scoreboard that shows i = 3, until i = 5" width="350">
+</div>
+
 Say you need to run the same instruction many times. The obvious way is to write it out again and again. That is tedious, and if the instruction changes you have to fix it on every single line. A loop avoids this: it repeats a block of code so you don't have to copy it out ten times.
 
 C++ gives you three types of loops, and they differ only in when the question gets asked.

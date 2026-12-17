@@ -1,13 +1,12 @@
 # If-Else
 
+<div style="text-align:center;">
+    <img src="../../Assets/Images/mascot_if_else.png" alt="The robot mascot calmly pressing the if button because the sign asks 'Is it raining?', and an umbrella pops up" width="350">
+</div>
+
 In programming we often need our program to make decisions based on a situation. For example, think about deciding whether to carry an umbrella.
 
 You might think: "If it's raining, I'll take it. If it isn't, I won't."
-
-<div style="text-align: center;">
-    <img src="../../Assets/Images/if-else.png" width="450">
-</div>
-
 
 Similarly, `if` asks a yes/no question and runs a block of code only when the answer is yes and `else` covers every other case.
 

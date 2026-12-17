@@ -54,8 +54,6 @@ Every task has a **Brief** (what you are building) and an **Assignment** (what t
 - For Task 1, a free [HackerRank](https://www.hackerrank.com/) account (see the Task 1 Assignment).
 - The Arduino Nano robot with its IR sensor array and motors, from Task 3 onwards.
 
-Not sure about anything else, such as how to get the robot kit? Check the [Announcements](announcements.md) page and ask your teacher or mentor.
-
 <div style="text-align:center;">
     <img src="Assets/Images/mascot_teamwork.png" alt="Students and the robot mascot in a tug of war with a Team Work sign" width="500">
 </div>

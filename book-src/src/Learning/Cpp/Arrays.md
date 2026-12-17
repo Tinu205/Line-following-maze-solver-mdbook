@@ -1,10 +1,10 @@
 # Arrays
 
-One variable holds one value. An array is a row of numbered lockers, all holding the same type, sharing one name. For example, we can use an array to store a day's temperature readings, one after another.
-
-<div style="text-align: center;">
-    <img src="../../Assets/Images/array.png" width="500">
+<div style="text-align:center;">
+    <img src="../../Assets/Images/mascot_arrays.png" alt="The robot mascot pointing into open locker 2 of a row of lockers numbered 0 to 4 under a sign saying marks; the locker holds 95" width="500">
 </div>
+
+One variable holds one value. An array is a row of numbered lockers, all holding the same type, sharing one name. For example, we can use an array to store a day's temperature readings, one after another.
 
 ```cpp
 int marks[5] = {88, 72, 95, 60, 41};
