@@ -1,7 +1,4 @@
-<div style="text-align: center;">
-<img src="../../Assets/Images/critical_think.png" alt="..." width="450">
-</div>
-
+<div style="text-align:center;"><img src="../../Assets/Images/mascot_electronics.png" alt="e-Yantra robot opening a toolbox full of electronic parts" width="350"></div>
 
 Hello there, little explorers! I hope you have gone through introduction to C++, now that we know about software shall we get our hands dirty with hardware! Before we start building robots it's important to know the basics of electronics and microcontrollers. In this section we'll learn about:
 
