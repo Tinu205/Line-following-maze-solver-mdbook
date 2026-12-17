@@ -81,4 +81,120 @@ Direction truth table for one channel (the PWM pin sets the speed in each case):
 
 Which of forward or backward is clockwise depends on how you wired the motor. If a wheel spins the wrong way, just swap its two motor wires.
 
-Now that you know how to run one motor, see [Motion Control](motion%20control.md) to learn how two motors move the whole robot.
+## Driving a Motor From Arduino
+
+### How our bot is wired
+
+| Driver pin | Arduino Nano pin | What it does |
+| --- | --- | --- |
+| PWMA | D9 | speed of the **right** motor |
+| AIN1, AIN2 | D7, D8 | direction of the **right** motor |
+| PWMB | D3 | speed of the **left** motor |
+| BIN1, BIN2 | D5, D4 | direction of the **left** motor |
+| STBY | D6 | driver on (HIGH) or off (LOW) |
+
+The two speed pins (D9 and D3) must be **PWM pins**, because `analogWrite()` only works on those.
+
+> **Safety tip:** when you test motor code, lift the robot so its wheels spin in the air. Otherwise it may drive off the table!
+
+### Step 1: one motor
+
+This sketch uses the truth table above, line by line. It spins the right motor forward for 1 second, stops, spins it backward for 1 second, stops, and repeats.
+
+```cpp
+// Spin ONE motor: forward, stop, backward, stop ... forever
+const int PWMA = 9;    // speed pin for motor A (our bot's RIGHT wheel)
+const int AIN1 = 7;    // direction pin 1 for motor A
+const int AIN2 = 8;    // direction pin 2 for motor A
+const int STBY = 6;    // turns the whole driver on or off
+
+void setup() {
+  pinMode(PWMA, OUTPUT);
+  pinMode(AIN1, OUTPUT);
+  pinMode(AIN2, OUTPUT);
+  pinMode(STBY, OUTPUT);
+  digitalWrite(STBY, HIGH);    // switch the driver ON
+}
+
+void loop() {
+  // Forward: IN1 HIGH, IN2 LOW
+  digitalWrite(AIN1, HIGH);
+  digitalWrite(AIN2, LOW);
+  analogWrite(PWMA, 150);      // speed: 0 (stopped) to 255 (full speed)
+  delay(1000);
+
+  // Stop: IN1 LOW, IN2 LOW
+  digitalWrite(AIN1, LOW);
+  digitalWrite(AIN2, LOW);
+  delay(500);
+
+  // Backward: IN1 LOW, IN2 HIGH
+  digitalWrite(AIN1, LOW);
+  digitalWrite(AIN2, HIGH);
+  analogWrite(PWMA, 150);
+  delay(1000);
+
+  // Stop again
+  digitalWrite(AIN1, LOW);
+  digitalWrite(AIN2, LOW);
+  delay(500);
+}
+```
+
+To make the motor go forward: set the two direction pins (HIGH, LOW), then set the speed with `analogWrite()`. To go backward, swap the direction pins (LOW, HIGH).
+
+> **Try it:** change `150` to `80`, then to `255`. How does the speed change? Is there a speed so low that the motor just hums and doesn't turn?
+
+### Step 2: one function for any speed
+
+Writing three lines every time gets tiring. Instead, we can put them in a **function** and use one number for both speed *and* direction:
+
+- a **positive** speed (like `150`) means forward,
+- a **negative** speed (like `-150`) means backward,
+- `0` means stop.
+
+```cpp
+const int PWMA = 9, AIN1 = 7, AIN2 = 8;    // RIGHT motor (channel A)
+const int PWMB = 3, BIN1 = 5, BIN2 = 4;    // LEFT motor  (channel B)
+const int STBY = 6;                        // driver ON/OFF
+
+// Run one motor. speed goes from -255 (full backward) to +255 (full forward).
+void setMotor(int pwm, int in1, int in2, int speed) {
+  if (speed >= 0) {             // forward
+    digitalWrite(in1, HIGH);
+    digitalWrite(in2, LOW);
+  } else {                      // backward
+    digitalWrite(in1, LOW);
+    digitalWrite(in2, HIGH);
+  }
+  analogWrite(pwm, abs(speed)); // abs() drops the minus sign: -150 becomes 150
+}
+
+// Run both wheels at once
+void drive(int left, int right) {
+  setMotor(PWMB, BIN1, BIN2, left);
+  setMotor(PWMA, AIN1, AIN2, right);
+}
+
+void setup() {
+  pinMode(PWMA, OUTPUT); pinMode(AIN1, OUTPUT); pinMode(AIN2, OUTPUT);
+  pinMode(PWMB, OUTPUT); pinMode(BIN1, OUTPUT); pinMode(BIN2, OUTPUT);
+  pinMode(STBY, OUTPUT);
+  digitalWrite(STBY, HIGH);
+}
+
+void loop() {
+  drive(150, 150);     // both forward: straight ahead
+  delay(1000);
+  drive(0, 0);         // stop
+  delay(500);
+  drive(-150, -150);   // both backward
+  delay(1000);
+  drive(0, 0);
+  delay(500);
+}
+```
+
+Now `drive(150, 150)` goes straight, `drive(-150, -150)` goes backward, and `drive(150, 60)` curves to the right. This is the same `setMotor()` and `drive()` you will find in the starter code for Tasks 3B to 6. There, `setMotor()` is written in a shorter way with `? :`, but it does exactly the same job.
+
+Now that you can drive both wheels, see [Motion Control](motion%20control.md) to learn how two motors move the whole robot.

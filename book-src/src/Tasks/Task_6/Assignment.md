@@ -28,7 +28,7 @@ const int STBY = 6;
 // S0 (far left) ... S4 (far right)
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
 const int weights[5]    = {-7, -2, 0, 2, 7};
-const int THRESHOLD     = 0;
+const int THRESHOLD     = 0;   // TODO: replace 0 with YOUR threshold from Task 3A
 
 #define DEBUG_MODE false   
 

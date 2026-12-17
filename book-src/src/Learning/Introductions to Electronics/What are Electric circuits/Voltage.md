@@ -1,16 +1,12 @@
 ## What Is Voltage?
 
-Voltage is like the **"push"** that makes electricity flow. It's a measure of how much energy an electrical source has and how strongly it pushes electrons through a circuit.
-A higher voltage corresponds to a more potent push.
-
-It is a fundamental electrical property representing the **electrical potential difference** between two points in a circuit.
-
+Voltage is the **"push"** that makes electricity flow. It tells you how strongly a battery (or any power source) pushes electrons around a circuit. A higher voltage means a stronger push.
 
 > The unit of measurement for voltage is the volt (V).
 
-**What exactly is the potential difference?**
+**Voltage is always measured between two points.** A battery's 9 V means its + end pushes 9 V harder than its − end. That's why voltage is also called **potential difference**: it is the *difference in push* between two points. If there's no difference, there's no push, and no current flows.
 
-It refers to the *difference in voltage level* at two different points of the circuit. The potential difference is what causes electric charges to flow in a circuit.
+**Voltage is not the same as how much energy a battery holds.** A small 9 V battery pushes harder than a big 1.5 V cell, but the big cell can keep going for much longer. How long a battery lasts depends on its **capacity** (measured in mAh), which you will meet on the [Battery](../Basic%20components%20of%20Electric%20circuits/Battery.md) page.
 
 **Let's take an analogy for more understanding:**
 

@@ -22,8 +22,8 @@ Here are the various paths that a robot can follow.
 | Backward | backward | backward | straight back |
 | Gentle turn left (soft left) | slower | faster | curves left |
 | Gentle turn right (soft right) | faster | slower | curves right |
-| Pivot left | backward | forward | spins left on the spot |
-| Pivot right | forward | backward | spins right on the spot |
+| Pivot left (hard left) | backward | forward | spins left on the spot |
+| Pivot right (hard right) | forward | backward | spins right on the spot |
 | Stop | stopped | stopped | no movement |
 
 - **Speed** of each wheel is set with PWM (`analogWrite`, 0 to 255). Equal speeds go straight; the bigger the *difference* in speeds, the sharper the curve.

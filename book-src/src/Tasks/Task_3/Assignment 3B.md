@@ -10,14 +10,14 @@ Now put the motors to work. Using what you learned in [Motors & Motor Drivers](.
 2. Backward
 3. Soft right
 4. Soft left
-5. Hard right
-6. Hard left
+5. Pivot right (hard right)
+6. Pivot left (hard left)
 
 ## Starter code
 
 Copy this into the Arduino IDE. The **hardware section** at the top (pins and motors) is ready to use, so you don't need to change it. Your job is everything marked `TODO`.
 
-Move 1 is done for you as an example. A **hard** turn is the same as a **pivot** from [Motion Control](../../Learning/Introduction%20to%20robotics/motion%20control.md): one wheel forward, one wheel backward.
+Move 1 is done for you as an example. A **pivot** (hard turn) is the move from [Motion Control](../../Learning/Introduction%20to%20robotics/motion%20control.md) where one wheel goes forward and the other goes backward, so the bot spins on the spot.
 
 ```cpp
 // Task 3B: Basic Movement
@@ -72,9 +72,9 @@ void loop() {
 
   // TODO 4. Soft left:  both forward, RIGHT wheel faster than LEFT
 
-  // TODO 5. Hard right (a "pivot"): left wheel forward, right wheel backward
+  // TODO 5. Pivot right (hard right): left wheel forward, right wheel backward
 
-  // TODO 6. Hard left  (a "pivot"): left wheel backward, right wheel forward
+  // TODO 6. Pivot left  (hard left):  left wheel backward, right wheel forward
 
   // All done: stop and stay stopped
   brake();

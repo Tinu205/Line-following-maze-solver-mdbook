@@ -36,7 +36,7 @@ const int sensorPins[5] = {A0, A1, A2, A3, A4};
 const int weights[5]    = {-7, -2, 0, 2, 7};
 // Black line reads LOW, white floor reads HIGH. Use the black/white readings
 // you wrote down in Task 3A to pick this number (halfway between them).
-const int THRESHOLD     = 0;
+const int THRESHOLD     = 0;   // TODO: replace 0 with YOUR threshold from Task 3A
 
 #define DEBUG_MODE false   
 
@@ -136,7 +136,7 @@ const int sensorPins[5] = {A0, A1, A2, A3, A4};
 
 const int weights[5]    = {-7, -2, 0, 2, 7};
 
-const int THRESHOLD     = 0;
+const int THRESHOLD     = 0;   // TODO: replace 0 with YOUR threshold from Task 3A
 
 #define DEBUG_MODE false   
 int  raw[5];               
@@ -188,7 +188,7 @@ void setupHardware() {
   pinMode(PWMB, OUTPUT); pinMode(BIN1, OUTPUT); pinMode(BIN2, OUTPUT);
   pinMode(STBY, OUTPUT);
   digitalWrite(STBY, DEBUG_MODE ? LOW : HIGH);  
-  Serial.begin(115200);                         
+  Serial.begin(115200);                         // Serial Monitor: 115200 baud
 }
 
 // ======================================================================

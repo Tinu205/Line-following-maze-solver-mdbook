@@ -26,7 +26,7 @@ const int STBY = 6;
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
 const int weights[5]    = {-7, -2, 0, 2, 7};
 
-const int THRESHOLD     = 0;
+const int THRESHOLD     = 0;   // TODO: replace 0 with YOUR threshold from Task 3A
 
 #define DEBUG_MODE false   
 
@@ -115,7 +115,6 @@ void handleSerial() {
   else if (c == 'b') baseSpeed = (int)v;
   else if (c == 'm') maxSpeed = (int)v;
   else if (c == 'x') { running = !running; if (!running) brake(); }
-  printSettings();
 }
 
 float error = 0, lastError = 0, derivative = 0;

@@ -36,8 +36,6 @@ A battery is a device that stores and releases electrical energy, typically thro
     <img src="../../../Assets/Images/Battery Internal.jpg" width="550">
 </div>
 
-> Note: When a battery is powering something, the negative terminal is called the anode and the positive terminal is the cathode. You don't need to remember this. Just remember + and - when connecting a battery.
-
 **Chemical reactions:**
 The specifics of chemical reactions vary depending on the battery type. In a lithium-ion battery, for example, lithium ions move from the negative side to the positive side while it powers a device, while the reverse occurs during charging. The movement of ions and electrons generates electrical energy.
 

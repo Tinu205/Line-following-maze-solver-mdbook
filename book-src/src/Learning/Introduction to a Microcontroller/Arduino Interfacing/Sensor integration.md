@@ -2,9 +2,19 @@
 
 On the last page we saw that ADC takes a continuous voltage and turns it into a number your Arduino can actually work with, through sampling, quantization and encoding. `analogRead()` is that entire process running automatically every time you call it. It looks at whatever voltage a pin is sitting at (0V to 5V), and hands you back a quantized number between 0 and 1023. That range isn't arbitrary: the Arduino's built-in ADC is 10-bit, and 2¹⁰ = 1024 possible levels, numbered 0 to 1023.
 
-Let's put that straight to use with a real analog sensor: a **thermistor**, a resistor whose resistance changes with temperature. As the temperature around it changes, so does the voltage it produces, and `analogRead()` turns that voltage into the familiar 0-1023 number, exactly like it would for any other analog sensor.
+Let's put that straight to use with a real analog sensor: a **thermistor**, a resistor whose resistance changes with temperature.
 
-Use the image below for reference the thermistor's signal pin connects to A7.
+But wait: the Arduino reads **voltages**, not resistances. A thermistor on its own doesn't make a voltage. The trick is to pair it with a second, fixed resistor. The two resistors share the 5 V between them, like two people splitting a pizza: as the thermistor's resistance changes, its share of the voltage changes too. This pairing is called a **voltage divider**, and it turns "resistance changed" into "voltage changed", which `analogRead()` can measure.
+
+You don't have to build this yourself: the thermistor **module** below already has the fixed resistor on its little circuit board. It has three pins:
+
+| Module pin | Connect to | What it is |
+| --- | --- | --- |
+| **−** | GND | ground (0 V) |
+| middle (**+**) | 5V | power for the module |
+| **S** | A7 | signal: the voltage that changes with temperature |
+
+Use the image below for reference.
 
 <div style="text-align:center;">
     <img src="../../../Assets/Images/sensor interfacing.png" width="250">

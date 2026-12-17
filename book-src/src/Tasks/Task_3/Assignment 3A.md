@@ -13,13 +13,15 @@ Your bot's IR sensor array gives you a stream of analog values, exactly like the
 
 ## Starter code
 
+> **Important:** this code uses `Serial.begin(115200)`. In the Serial Monitor, set the speed (bottom-right drop-down) to **115200 baud**, or you will see strange characters instead of numbers.
+
 ```cpp
 // Task 3A: Reading the IR sensor array
 // A0 is the far-left sensor, A4 is the far-right sensor.
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
 
 void setup() {
-  Serial.begin(115200);   
+  Serial.begin(115200);    // set the Serial Monitor to 115200 baud too!
 }
 
 void loop() {

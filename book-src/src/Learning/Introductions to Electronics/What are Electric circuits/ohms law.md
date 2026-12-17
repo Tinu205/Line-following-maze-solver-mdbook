@@ -29,11 +29,18 @@ This means:
 
 - If you have a higher resistance, you need a higher voltage to achieve the same current.
 
-**Worked example:** A 5 V supply is connected across a 220 ohm resistor.
+> **Small units:** currents in electronics are usually tiny, so we measure them in **milliamps (mA)**. 1 mA is one thousandth of an amp, so 1 A = 1000 mA and 0.02 A = 20 mA.
 
-`I = V / R = 5 / 220 = 0.0227 A`, which is about **23 mA** (milliamps).
+**Worked example 1: just a resistor.** A 5 V supply is connected across a 220 Ω resistor.
 
-This is the kind of calculation you do to make sure an LED gets a safe amount of current.
+`I = V / R = 5 / 220 = 0.023 A`, which is about **23 mA**.
+
+**Worked example 2: an LED with its resistor.** Now put an LED in series with the same 220 Ω resistor, on the Arduino's 5 V. An LED isn't like a resistor: it always uses up about **2 V** of the push for itself (see [Diodes](../Basic%20components%20of%20Electric%20circuits/diodes.md)). So only the *rest* of the voltage is left for the resistor:
+
+1. Voltage left for the resistor: `5 V - 2 V = 3 V`
+2. Current: `I = 3 / 220 = 0.014 A`, which is about **14 mA**.
+
+14 mA is a safe current: bright enough to see, and below the roughly 20 mA an Arduino pin can safely give. This is exactly the calculation you do to choose a resistor for an LED. If you forgot the LED's 2 V, you would get 23 mA and think the current was higher than it really is.
 <!-- 
 **Direct Proportionality:**
 

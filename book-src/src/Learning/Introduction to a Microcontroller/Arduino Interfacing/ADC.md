@@ -1,63 +1,61 @@
-## Analog to Digital conversion
+## Analog-to-Digital Conversion (ADC)
 
 <div style="text-align:center;">
-    <img src="../../../Assets/Images/Analog to Digital Converter .png" width="250">
+    <img src="../../../Assets/Images/Analog to Digital Converter .png" alt="An analog signal going into an ADC and coming out as numbers" width="250">
 </div>
-Analog-to-Digital Conversion (ADC) is a process that translates analog signals, which represent continuous variations in physical quantities, into digital signals composed of discrete values.
 
-This conversion is essential for interfacing real-world signals with digital systems.
+Sensors in the real world give **analog** signals: a voltage that can be *any* value, like 1.2 V, 1.27 V or 3.9 V. But a microcontroller only understands **numbers**. Something has to measure the voltage and turn it into a number.
 
-## Need for ADC in Electronics
+That something is the **ADC**, the **Analog-to-Digital Converter**. Your Arduino Nano has one built in, and you use it every time you call `analogRead()`.
+
+## A ruler with 1024 marks
+
+Imagine measuring the voltage on a pin with a ruler that goes from **0 V** to **5 V** and has **1024 marks** on it, numbered **0 to 1023**. The ADC looks at where the voltage lands and tells you the number of the nearest mark.
+
+| Voltage on the pin | `analogRead()` gives you |
+| --- | --- |
+| 0 V | 0 |
+| 1.25 V | about 256 |
+| 2.5 V (halfway) | about 512 |
+| 5 V | 1023 |
+
+```cpp
+int value = analogRead(A0);   // a number from 0 to 1023
+```
+
+The marks are very close together: 5 V ÷ 1023 steps is about **0.005 V** (5 thousandths of a volt) per step. So the Arduino can notice tiny changes in a sensor's voltage.
+
+**Going back to volts:** to turn the number back into a voltage, multiply by `5.0 / 1023.0`.
+
+*Worked example:* `analogRead()` returns **300**. Then `300 × 5.0 / 1023.0 ≈ 1.47 V`.
+
+> **Why 1024? A quick look at bits.** Computers store numbers using **bits**. A bit is a tiny switch that can only be 0 or 1. With 1 bit you can count 2 values (0, 1). Every extra bit **doubles** that: 2 bits → 4 values, 3 bits → 8, 4 bits → 16, and so on. The Nano's ADC uses **10 bits**: 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = **1024** values, numbered 0 to 1023. That's why people call it a "10-bit ADC".
+
+## What happens inside: three steps
+
 <div style="text-align:center;">
-    <img src="../../../Assets/Images/need for ADC.png" width="250">
+    <img src="../../../Assets/Images/SQE.png" alt="Sampling, quantization and encoding of an analog signal" width="250">
 </div>
 
-**Compatibility with Digital Systems:**
+Each time you call `analogRead()`, the ADC does three quick steps:
 
-Digital devices, such as computers and microcontrollers, operate using discrete values and binary code. Analog signals, which are continuous and vary smoothly and are usually obtained through sensors, need to be converted into a digital format for these devices to understand and process the information.
+1. **Sampling:** it takes a "snapshot" of the voltage at that moment. (A sensor's voltage can change all the time, so the ADC grabs it at one instant.)
+2. **Quantization:** it finds the nearest mark on the 1024-mark ruler, so it rounds 2.503 V to mark 512.
+3. **Encoding:** it stores that mark number as bits, so your program can use it as an ordinary number.
 
-**Processing and Analysis:**
+All of this takes about a ten-thousandth of a second, so you can call `analogRead()` thousands of times every second.
 
-Once in digital form, signals can be processed, manipulated, and analyzed more efficiently. This is crucial for applications like signal processing, data analysis, and control systems where precise numerical information is required.
+## Why your robot needs this
 
-**Signal Transmission:**
+Your bot's IR sensors give out a voltage that changes depending on whether they see the black line or the white floor. Without an ADC, the Arduino couldn't measure that. With `analogRead()`, each sensor becomes a number you can compare and calculate with. That's exactly what you'll do in the Tasks.
 
-Digital signals are less susceptible to noise and interference compared to analog signals. Therefore, converting analog signals to digital before transmission over long distances helps maintain signal integrity.
+>**Try it.** In Velxio, connect a **potentiometer**: one outer leg to 5V, the other outer leg to GND, the middle leg to A0. Print `analogRead(A0)` to the Serial Monitor and turn the knob. Can you get it to show 0? 1023? About 512?
 
-## Analog-to-Digital Converter
-An Analog-to-Digital Converter (ADC) is an electronic device or circuit that converts analog signals into digital signals. The primary function of an ADC is to take continuous, varying analog signals and transform them into discrete digital values, typically represented in binary form (0s and 1s).
+## Recap
 
-This conversion is essential for interfacing analog signals with digital systems, such as microcontrollers, computers, and digital signal processors.
+- The ADC turns a voltage (0 V to 5 V) into a number (0 to 1023).
+- `analogRead(pin)` does the whole conversion for you.
+- Number to volts: `value * 5.0 / 1023.0`.
+- 10 bits give 1024 possible values.
 
-### The process of analog-to-digital conversion
-<div style="text-align:center;">
-    <img src="../../../Assets/Images/SQE.png" width="250">
-</div>
-
-The process of Analog-to-Digital Conversion (ADC) involves several key stages: sampling, quantization, and encoding. Let's delve into each of these steps:
-
-**Sampling:**
-<div style="text-align:center;">
-    <img src="../../../Assets/Images/sampling.png" width="250">
-</div>
-- Sampling is the process of capturing discrete samples or snapshots of an analog signal at regular intervals.
-- The ADC periodically measures the amplitude of the analog signal at specific points in time.
-- Sampling transforms the continuous analog signal into a series of discrete values, which can be processed and represented digitally.
-
-**Quantization:**
-<div style="text-align:center;">
-    <img src="../../../Assets/Images/Quantiser.png" width="250">
-</div>
-
-- Quantization is the assignment of numerical values to each sampled point, mapping the analog signal to a finite set of discrete levels.
-- The continuous range of sampled values is divided into distinct steps or levels. Each sample is then assigned a value corresponding to the level it falls within.
-- Quantization reduces the infinite possibilities of the analog signal to a manageable set of discrete values, allowing for efficient representation in a digital system.
-
-**Encoding:**
-<div style="text-align:center;">
-    <img src="../../../Assets/Images/Encoding.png" width="250">
-</div>
-
-- Encoding involves representing the quantized values in a digital format, typically using binary code.
-- The assigned numerical values are translated into binary, where each binary pattern represents a specific quantized level.
-- Encoding prepares the data for storage, transmission, or further digital processing. The resulting digital signal consists of binary digits (bits) that can be easily processed and manipulated by digital systems.
+**Next up:** [Sensor Integration](Sensor%20integration.md)
