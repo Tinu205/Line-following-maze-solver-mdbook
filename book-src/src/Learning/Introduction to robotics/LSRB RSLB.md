@@ -49,66 +49,26 @@ A plain corner (Left turn or Right turn with nothing else) is not really a choic
 3. If not, can I turn **Right**? If yes, turn right. Done.
 4. Nothing open? It's a dead end, so turn around and go **Back**.
 
-**RSLB: Right, Straight, Left, Back.** Exactly the same idea, mirrored: check Right first, then Straight, then Left, and only go Back if nothing else is open.
+**RSLB** is the mirror image:
 
 | Rule | Order of checking | Real-world version |
 | --- | --- | --- |
 | LSRB | Left → Straight → Right → Back | keep your **left** hand on the wall |
 | RSLB | Right → Straight → Left → Back | keep your **right** hand on the wall |
 
-Two things that make this work:
-
-- **Always the same order.** If the bot picked randomly, it could wander round the same part of the maze forever. A fixed order means it never guesses.
-- **Left and Right belong to the bot, not the page.** "Left" means the bot's own left, the way it is facing right now. If the bot is driving down the page, its left is *your* right!
+The order never changes, so the bot never has to guess. And remember: **left and right belong to the bot, not the page.** If the bot is driving down the page, its left is *your* right!
 
 > **Tip:** When you trace a maze on paper, turn the paper so the bot is pointing up. Then the bot's left is your left. Or pretend you're sitting on the bot.
 
 ## Walking Through an Example
 
-Let's follow a bot using **LSRB** through a small maze. In these pictures:
-
-- **north is up** the page,
-- the **red dot** is the bot,
-- the **green arrow** shows the move it makes,
-- the **white box** at the top is the end.
+Let's follow a bot using **LSRB** through a small maze. North is up the page, the **red dot** is the bot, the **green arrow** shows its first move, and the **white box** at the top is the end.
 
 <div style="text-align:center;">
-    <img src="../../Assets/Images/lsrb_1.png" alt="Decision 1: the bot reaches the cross junction heading west and turns left (south)" width="250">
+    <img src="../../Assets/Images/lsrb_1.png" alt="The example maze: the bot reaches a cross junction heading west and turns left (south)" width="250">
 </div>
 
-**Decision 1.** The bot drives in heading west and reaches a cross. Can it go Left? Its left is south, and there's a path there. **Yes, so it turns left.** It doesn't even need to check Straight or Right.
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/lsrb_2.png" alt="Decision 2: dead end, the bot makes a U-turn" width="250">
-</div>
-
-**Decision 2.** Dead end. Left? No. Straight? No. Right? No. **So it goes Back**: a U-turn, now heading north.
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/lsrb_3.png" alt="Decision 3: back at the cross heading north, the bot turns left (west)" width="250">
-</div>
-
-**Decision 3.** Back at the same cross, but now heading north. Left is west this time, and it's open. **Turn left.**
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/lsrb_4.png" alt="Decision 4: at the next junction heading west, the bot turns left (south)" width="250">
-</div>
-
-**Decision 4.** A new junction, heading west. Left is south, and it's open. **Turn left.**
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/lsrb_5.png" alt="Decision 5: another dead end, the bot makes a U-turn" width="250">
-</div>
-
-**Decision 5.** Another dead end. Nothing open, **so Back**, heading north.
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/lsrb_6.png" alt="Decision 6: back at the junction heading north, the bot goes straight" width="250">
-</div>
-
-**Decision 6.** Back at that junction, heading north. Left is west: **No**, there's no path there. Straight is north: **Yes!** **Go straight**, up to the end.
-
-Here is the whole run as a checklist. ✅ means open, ❌ means blocked, and "–" means the bot didn't need to check, because it had already found its answer.
+At every junction and dead end, the bot works down its checklist. ✅ means open, ❌ means blocked, and "–" means the bot didn't need to check, because it had already found its answer.
 
 | Decision | Bot is facing | Left? | Straight? | Right? | Bot does |
 | --- | --- | --- | --- | --- | --- |
@@ -119,7 +79,7 @@ Here is the whole run as a checklist. ✅ means open, ❌ means blocked, and "�
 | 5 (dead end) | South | ❌ | ❌ | ❌ | **B** |
 | 6 | North | ❌ | ✅ | – | **S** |
 
-Notice the pattern: the bot never guessed once. It just worked down the list until it hit a ✅. Its full record is **L B L L B S**. Keep that in mind for later.
+Notice the pattern: the bot never guessed once. It just worked down the list until it hit a ✅. Its full record is **L B L L B S**.
 
 ## Trace It Yourself
 
@@ -149,6 +109,12 @@ J2 is a cross (left, straight and right are all open). J1 is a T: you can go lef
 
 Its record is **L B L L**. It never visited D or B.
 
+Watch it happen: the bot turns **left** into C, U-turns, then keeps choosing left until it reaches the flag at E.
+
+<div style="text-align:center;">
+    <img src="../../Assets/Gifs/lsrb_demo.gif" alt="Animation: a robot follows the LSRB rule through the Question 1 maze, turning left into dead end C, coming back, and turning left twice more to reach the flag at E" width="380">
+</div>
+
 </details>
 
 *Question 2:* Now do the same maze with **RSLB**. Does the bot take the same route?
@@ -171,16 +137,11 @@ Its record is **R B R R B S**. A different route, with two dead ends instead of 
 
 ## Does It Always Work?
 
-Not always, and it's worth knowing why.
+In a **loop-free** maze (no path ever leads back round to a place you've already been), LSRB and RSLB always reach the end, even if they take a long route. In a maze **with loops**, the bot can sometimes drive round and round forever. Our competition maze is loop-free, so the simple rule is enough.
 
-A maze is **loop-free** if no path ever leads you back round to a place you've already been. Think of it like a tree: branches split off, but they never join up again.
+<details>
+<summary>Extra challenge: a maze with a loop</summary>
 
-- **In a loop-free maze**, LSRB (or RSLB) always reaches the end. It might take a long, wandering route with lots of dead ends, but it gets there.
-- **In a maze with loops**, it *can* fail. If the end sits beside a loop in just the wrong place, the bot can drive round and round the loop and never reach it.
-
-For our competition, we assume the maze is loop-free, so "never guess, always follow the order" is enough.
-
-### Challenge: a maze with a loop
 
 <div style="text-align:center;">
     <img src="../../Assets/Images/maze.png" alt="A larger maze from Start (bottom right) to Stop (bottom left), with a square loop at the top" width="350">
@@ -207,80 +168,16 @@ Its record is **L B S L S L L**.
 
 </details>
 
-## Next Level: Shortening the Path (Optional)
-
-Look back at the LSRB answer to Question 1: **L B L L**. The bot wasted time driving into the dead end at C. If the bot **writes down** every move as it goes, it can tidy up the list afterwards and run the maze a second time much faster, without a single dead end.
-
-### The idea
-
-Every **B** in the list means "I went into a dead end and came back out." Look at the move before the B and the move after it. Together, those three moves (like `L B L`) are a detour. You can always replace the detour with **one single move** that ends up facing the same way.
-
-How do you work out which single move? Count each move as a turn:
-
-| Move | Turn |
-| --- | --- |
-| L | −90° (a quarter turn left) |
-| S | 0° (no turn) |
-| R | +90° (a quarter turn right) |
-| B | 180° (half turn) |
-
-Add up the three turns, then read off the answer:
-
-| Total | Means | Single move |
-| --- | --- | --- |
-| 0° or 360° | facing the same way | **S** |
-| 90° or −270° | a quarter turn right | **R** |
-| −90° or 270° | a quarter turn left | **L** |
-| 180° | facing backwards | **B** |
-
-For example, `L B L` is −90 + 180 − 90 = **0°**, so it becomes **S**. That makes sense: in Question 1, the bot turned left into C, U-turned, and turned left again. It ended up pointing exactly the way it started, as if it had just gone straight through J2.
-
-### The shortcut tables
-
-You don't have to do the maths every time. These are all the detours you'll meet:
-
-**For LSRB:**
-
-| Recorded | Add up | Replace with |
-| --- | --- | --- |
-| L B L | −90 + 180 − 90 = 0 | **S** |
-| L B S | −90 + 180 + 0 = 90 | **R** |
-| L B R | −90 + 180 + 90 = 180 | **B** |
-| S B L | 0 + 180 − 90 = 90 | **R** |
-| S B S | 0 + 180 + 0 = 180 | **B** |
-| R B L | 90 + 180 − 90 = 180 | **B** |
-
-**For RSLB:**
-
-| Recorded | Add up | Replace with |
-| --- | --- | --- |
-| R B R | 90 + 180 + 90 = 360 | **S** |
-| R B S | 90 + 180 + 0 = 270 | **L** |
-| R B L | 90 + 180 − 90 = 180 | **B** |
-| S B R | 0 + 180 + 90 = 270 | **L** |
-| S B S | 0 + 180 + 0 = 180 | **B** |
-| L B R | −90 + 180 + 90 = 180 | **B** |
-
-### Let's try it
-
-Keep replacing until there are no B's left:
-
-| Run | Start with | Step 1 | Step 2 | Shortest path |
-| --- | --- | --- | --- | --- |
-| Question 1 (LSRB) | L **B** L L | `L B L` → S, giving **S L** | | **S L** |
-| Question 2 (RSLB) | R **B** R R **B** S | `R B R` → S, giving S R **B** S | `R B S` → L, giving **S L** | **S L** |
-| Walkthrough (LSRB) | L **B** L L **B** S | `L B L` → S, giving S L **B** S | `L B S` → R, giving **S R** | **S R** |
-
-Look at that: LSRB and RSLB took completely different routes through the Question 1 maze, but after shortening, **both** found the same best path: straight through J2, then left at J1. On its second run, the bot drives straight to the end without a single wrong turn.
-
-This is an optional extra: first make sure your bot can solve the maze once.
+</details>
 
 ## Turning at a Junction
 
-One practical catch: in the middle of a sharp turn, the sensors briefly lose the line, because there's nothing under them. The bot must not mistake that for a dead end! The fix is to **commit to the turn**: keep turning until the middle sensor finds the new line, and only then hand control back to the PD controller. [Putting It Together, Step 4](Putting%20It%20Together.md#step-4-turning-without-losing-the-line) shows exactly how.
+One catch: in the middle of a sharp turn the sensors briefly see no line, and the bot must not mistake that for a dead end. It has to **commit to the turn** until the middle sensor finds the new line. [Putting It Together, Step 4](Putting%20It%20Together.md#step-4-turning-without-losing-the-line) shows how.
 
 **Further reading:**
 - [Pololu's line maze algorithm guide](https://www.pololu.com/file/0j195/line-maze-algorithm.pdf)
 - [Coding a line follower robot using LSRB and finding the shortest path](https://towardinfinity.medium.com/coding-a-line-follower-robot-using-lsrb-and-finding-the-shortest-path-d906ffec71d)
+
+**Optional:** [Path Shortening](Path%20Shortening.md): teach the bot to remember its route and run the maze a second time with no dead ends.
 
 **Next up:** [Putting It Together](Putting%20It%20Together.md): the full pseudocode combining PD line following and LSRB/RSLB into one algorithm.

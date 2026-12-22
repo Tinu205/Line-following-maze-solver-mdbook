@@ -54,6 +54,7 @@
     - [Bang-Bang Controller](./Learning/Introduction%20to%20robotics/Bang%20bang%20controller.md)
     - [PID Controller](./Learning/Introduction%20to%20robotics/PID%20controller.md)
     - [LSRB / RSLB](./Learning/Introduction%20to%20robotics/LSRB%20RSLB.md)
+    - [Path Shortening (Optional)](./Learning/Introduction%20to%20robotics/Path%20Shortening.md)
     - [Putting It Together](./Learning/Introduction%20to%20robotics/Putting%20It%20Together.md)
 
 - [Software Setup]()
