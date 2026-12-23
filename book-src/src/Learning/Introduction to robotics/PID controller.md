@@ -139,3 +139,5 @@ Tuning means finding the right `Kp`, `Ki`, and `Kd` for your specific bot. Follo
 6. Once it works, try a higher `baseSpeed` and tune again.
 
 Change one number at a time, and write down what you tried. You'll practise this in the upcoming tasks.
+
+**Next up:** try it yourself in the [PID Playground](PID%20Playground.md), where you tune a drone's PID controller right in your browser.
