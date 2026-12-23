@@ -78,14 +78,14 @@ void greet(string name) {
 }
 
 int main() {
-    greet("Meera");
+    greet("Kitty");
 }
 ```
 
 **Output:**
 
 ```
-Good morning, Meera!
+Good morning, Kitty!
 ```
 
 Parameters are separated by commas, and a function can call another function.

@@ -13,7 +13,7 @@ int age = 14;            // whole number
 double height = 1.52;    // number with a decimal point
 char grade = 'A';        // one character, single quotes
 bool passed = true;      // only true or false
-string name = "Meera";   // text, double quotes (needs #include <string>)
+string name = "Kitty";   // text, double quotes (needs #include <string>)
 ```
 
 | Type | Holds | Examples |
@@ -110,8 +110,8 @@ int main() {
 **Sample run:**
 
 ```
-Enter your name: Meera
-Your name is Meera
+Enter your name: Kitty
+Your name is Kitty
 ```
 
 > `cin >> name` reads only **one word**, up to the first space. If you type `hello kitty`, `name` will hold just `hello`. To read a whole line, use `getline(cin, name);` instead.
