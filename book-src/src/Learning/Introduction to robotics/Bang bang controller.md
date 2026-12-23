@@ -1,80 +1,115 @@
-## Controller
-
-**What is a Controller?**
-
-A controller is something that adjusts a system so that its behaviour moves toward what we want. The following diagram shows what a controller is trying to achieve.
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/controller intro.jpg" width="500">
-</div>
-
-For example, self-driving cars and robots in general don't move with perfect precision. Their path can be affected by the environment (such as bumpy surfaces), and by small flaws in the mechanics (such as mis-aligned wheels).
-
-A human driving a car with imprecisely aligned tyres can constantly self-correct to keep driving straight. How can we teach a robot to do the same?
-
 ## Bang-Bang Controller
 
-The controller that we shall write first is similar to what is popularly known as the "Bang-Bang Controller". We might deviate a bit from the strict definition, but the idea is the same.
+### Steering with only two moves
 
-**Definition:** a bang-bang controller (also called a 2-step or on-off controller) is a feedback controller that switches abruptly between two states. (Wikipedia)
+Imagine riding a bike whose handlebar can only do two things: snap **fully left** or snap **fully right**. Nothing in between.
 
-Two words in that definition need explaining:
+You drift a little to the right, so you snap left. Now you're heading left, so you snap right. Then left again. You still get where you're going, but your path looks like a snake: a **zig-zag**.
 
-- **Feedback controller:** a controller that *looks at the result* (using a sensor) and uses it to decide what to do next. Like steering a bike: you see you are drifting left, so you steer right.
-- **Switches abruptly between two states:** there is nothing in between. It is fully ON or fully OFF.
+That is a **bang-bang controller**. It looks at the situation and picks one of a few fixed, all-or-nothing moves. "Bang" one way, "bang" the other way.
 
-We all meet this controller in daily life. Can you guess where it is used?
+> A **controller** is the "Think" part of [Sense-Think-Act](Sense-Think-Act%20paradigm.md): it reads the sensors and decides what the motors should do. Bang-bang is the simplest controller there is, which makes it the perfect first one to build.
 
-It is used in water heaters, room thermostats, irons, and so on.
+### You already know bang-bang
 
-*Question:* If you were to design a controller for the thermostat of a heater, how would you do it?
+Lots of everyday machines work this way:
 
-A possible algorithm you could come up with is shown in the flow chart below.
+- A **water heater** is either fully ON or fully OFF. Too cold? Switch ON. Hot enough? Switch OFF.
+- A clothes **iron** clicks on and off to stay hot.
+- A **fridge** motor runs, stops, runs, stops.
 
-- IF temperature goes above set_temperature, SWITCH OFF the heater.
-- IF temperature goes below set_temperature, SWITCH ON the heater.
+None of them ever runs at "half power". They just switch between two states.
 
-<div style="text-align:center;">
-    <img src="../../Assets/Images/bang-bang-wrong.png" width="500">
-</div>
+<details>
+<summary>Did you know? Why the heater doesn't flicker on and off</summary>
 
-*Question:* Is there any flaw with this design?
+If a heater switched ON below 40°C and OFF above 40°C, then right at 40°C it would flick on and off many times a second, and wear itself out.
 
-What happens if the temperature is right around the set_temperature? In practice the heater would rapidly switch on and off, many times a second, and this would damage the heater!
+So real heaters use a small gap: switch ON below **39°C**, switch OFF above **41°C**, and in between, keep doing whatever you were already doing. This gap is called **hysteresis** (say "hiss-ter-EE-sis").
 
-*Question:* So what's the solution?
-
-We keep an allowance. We define T_high slightly higher than set_temperature and T_low slightly lower than set_temperature. Then we modify the controller as in the flow chart below:
-
-- IF temperature goes above T_high, SWITCH OFF the heater.
-- IF temperature goes below T_low, SWITCH ON the heater.
-- Otherwise (in between), do nothing and keep the heater as it is.
+The graph below shows the heater jumping between OFF and ON, "bang" and then "bang" again.
 
 <div style="text-align:center;">
-    <img src="../../Assets/Images/bang-bang-right.png" width="400">
+    <img src="../../Assets/Images/bang-bang-symbol.png" alt="The bang-bang controller symbol and a graph of a heater switching between ON and OFF as the temperature changes" width="500">
 </div>
 
-This gap between T_low and T_high is called **hysteresis** (say "hiss-ter-EE-sis"). It means the controller's choice depends on what it was doing before, not just on the current reading. This stops the rapid flicking.
+</details>
 
-## Why It's Called "Bang-Bang"
+## Bang-Bang on Your Robot
 
-The picture below shows the symbol for a bang-bang controller on the left, and a graph of the heater control on the right. The x-axis is the temperature, and the y-axis shows whether the heater is ON or OFF. The signal jumps between the two states, "bang" and then "bang" again!
-
-<div style="text-align:center;">
-    <img src="../../Assets/Images/bang-bang-symbol.png" width="500">
-</div>
-
-## Bang-Bang for a Line Follower
-
-Now connect this to our robot. The "temperature" is the line position, and the "heater" is the pair of motors. The sensors tell the bot which side the line is on, and it makes a fixed turn:
+Your bot has 5 IR sensors in a row under its front: **S0** on the far left to **S4** on the far right. Each one says just "I see the line" or "I don't".
 
 ```
-if the left sensors (S0, S1) see the line:
-    turn left        // left motor slow, right motor fast
-else if the right sensors (S3, S4) see the line:
-    turn right       // left motor fast, right motor slow
-else:
-    go straight      // the "in between" zone, like the hysteresis gap
+   S0   S1   S2   S3   S4
+   ○    ○    ●    ○    ○        line under the middle  → go straight
+
+   ○    ●    ○    ○    ○        line under a left sensor → turn left
+
+   ○    ○    ○    ●    ○        line under a right sensor → turn right
+
+   ○    ○    ○    ○    ○        no sensor sees the line → stop
 ```
 
-It works, but the bot only has the choices "turn hard" or "go straight". It never asks *how far* off the line it is, so it zig-zags. The next page shows how to fix that.
+(● = this sensor sees the line)
+
+The rule is simple: **turn toward the line.** If the line is on the left, the bot turns left to get back on top of it.
+
+How does the bot turn? By running one wheel slower than the other (see [Motion Control](motion%20control.md)). The slow wheel is on the inside of the turn.
+
+| Which sensor sees the line | What the bot does | Left wheel | Right wheel |
+| --- | --- | --- | --- |
+| Middle (S2) | Go straight | fast | fast |
+| Left (S0 or S1) | Turn left | slow | fast |
+| Right (S3 or S4) | Turn right | fast | slow |
+| None | Stop | 0 | 0 |
+
+Here it is as pseudocode. This is exactly what you'll write in [Task 4, Part A](../../Tasks/Task_4/Assignment.md):
+
+```
+fastSpeed = 90
+slowSpeed = 30
+
+repeat forever:
+    read the sensors
+
+    if the middle sensor (S2) sees the line:
+        drive(fastSpeed, fastSpeed)          // straight
+    else if a left sensor (S0 or S1) sees the line:
+        drive(slowSpeed, fastSpeed)          // turn left
+    else if a right sensor (S3 or S4) sees the line:
+        drive(fastSpeed, slowSpeed)          // turn right
+    else:
+        brake()                              // lost the line: stop
+```
+
+`drive(left, right)` sets the speed of the left wheel and the right wheel.
+
+## Why It Zig-Zags
+
+Bang-bang only asks **which side** the line is on. It never asks **how far**.
+
+- The line is *just a tiny bit* to the left? Full left turn.
+- The line is *a long way* to the left? The same full left turn.
+
+So even a tiny drift gets a big correction. The bot swings past the line, sees it on the other side, swings back, and overshoots again. That back-and-forth is the zig-zag you'll see in Task 4.
+
+### Think about it
+
+1. What happens if you set `slowSpeed = 0`? (Hint: one wheel stops completely. Are the turns gentler or sharper?)
+2. What happens if you make `fastSpeed` much bigger, like 200? Does the zig-zag get better or worse?
+
+<details>
+<summary>Show the answers</summary>
+
+1. The turns get **sharper**: the bot pivots around the stopped wheel. It reacts faster, but it overshoots even more, so the zig-zag gets wilder.
+2. **Worse.** The bot moves further between sensor readings, so by the time it notices it has drifted, it's already far off. Faster usually means more wobble, or losing the line completely.
+
+</details>
+
+## Recap
+
+- A bang-bang controller picks from a few **all-or-nothing** moves: straight, full left, full right, or stop.
+- On your bot: **turn toward the line**, using one slow wheel and one fast wheel.
+- It works, but it **zig-zags**, because a small drift and a big drift get the same correction.
+
+**Next up:** [PID Controller](PID%20controller.md): a smarter controller that corrects a *little* for a small drift and a *lot* for a big one.
