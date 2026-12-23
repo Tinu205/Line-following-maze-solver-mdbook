@@ -26,6 +26,8 @@ Add up the three turns, then read off the answer:
 | −90° or 270° | a quarter turn left | **L** |
 | 180° | facing backwards | **B** |
 
+Why is −270° the same as 90°? Turn three quarter turns to the left (−270°) and you end up facing exactly the same way as after one quarter turn to the right (+90°). Try it standing up!
+
 For example, `L B L` is −90 + 180 − 90 = **0°**, so it becomes **S**. That makes sense: in Question 1, the bot turned left into C, U-turned, and turned left again. It ended up pointing exactly the way it started, as if it had just gone straight through J2.
 
 ### The shortcut table

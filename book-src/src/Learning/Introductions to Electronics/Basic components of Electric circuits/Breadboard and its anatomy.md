@@ -1,6 +1,6 @@
 ## Breadboard
 
-A breadboard is an essential tool in electronics used for quickly and easily creating and testing electrical circuits. It consists of a grid of holes that allow components like resistors, LEDs, and wires to be inserted without soldering.
+A breadboard is an essential tool in electronics used for quickly and easily creating and testing electrical circuits. It consists of a grid of holes that allow components like resistors, LEDs, and wires to be inserted without soldering (joining parts permanently with melted metal).
 
 It's an ideal platform for experimentation, prototyping, and learning, as it enables components to be easily moved and rearranged, making it an excellent choice for beginners and professionals to design and test circuits.
 
@@ -13,6 +13,8 @@ Breadboards come in different sizes, from small ones with a few dozen holes to l
 </div>
 
 **Power rails:** These are the long strips usually marked "+" (red) and "-" (blue) along the sides of the breadboard. All the holes along one rail are connected, so they give you a handy place to connect power and ground.
+
+> **What is ground?** **Ground** (written **GND**, or "−") is the **0 V wire**: the minus side of your battery or power supply. It is *not* the earth outside! Voltage is always measured compared to ground, the same way a building's floors are counted up from the ground floor. Every part in a circuit that works together must be connected to the **same ground**, otherwise they have no shared "ground floor" to measure from, and signals between them won't make sense. You'll see GND on the Arduino, the sensors and the motor driver.
 
 **Central gap:** The channel in the middle of the breadboard. The two halves are not connected to each other. The gap is the right size for an IC (chip) to straddle it, so that the legs on opposite sides don't touch each other. You can connect the two halves with a wire or a component.
 

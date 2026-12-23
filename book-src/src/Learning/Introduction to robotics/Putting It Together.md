@@ -23,13 +23,14 @@ weights = [-2, -1, 0, 1, 2]     // S0 .. S4, negative = left of center
 
 sum = 0
 count = 0
-for i in 0..4:
+for each sensor i from 0 to 4:
     if sensors[i] == 1:
         sum = sum + weights[i]
         count = count + 1
 
 if count > 0:
     position = sum / count      // where the line is: -2 (far left) .. +2 (far right)
+                                // use decimals here! In C++: (float)sum / count
 else:
     position = 0                // no line seen: handled in Step 2
 
@@ -38,6 +39,8 @@ error = position - 0            // target is 0 = line exactly in the middle
 ```
 
 Example: only S3 sees the line. `position = 1`, so `error = 1`. The line is a bit to the right.
+
+Another: S2 and S3 both see the line. `position = (0 + 1) / 2 = 0.5`. In C++, `1 / 2` with whole numbers gives **0**, the [integer division trap](../Cpp/Variables.md#the-integer-division-trap). That's why the code uses `(float)sum / count`.
 
 ## Step 2: Is This A Junction?
 
@@ -59,11 +62,10 @@ if S0 == 1 or S4 == 1 or count == 0:        // something special here
     read all five sensors again
 
     if all five sensors == 1:
-        stop the motors                     // a solid black square: END OF MAZE!
-
-    straight_open = (S1 == 1 or S2 == 1 or S3 == 1)
-
-    decide_and_turn(left_open, straight_open, right_open)   // Step 3
+        stop the motors forever             // a solid black square: END OF MAZE! Done.
+    else:
+        straight_open = (S1 == 1 or S2 == 1 or S3 == 1)
+        decide_and_turn(left_open, straight_open, right_open)   // Step 3
 ```
 
 Why creep forward? A **cross** (`+`) and a **T** look the same at first glance. Only after rolling forward can the bot learn whether the line carries on straight. The same trick fixes a tiny gap in the line: after creeping, the line shows up again, `straight_open` is true, and the bot just carries on.

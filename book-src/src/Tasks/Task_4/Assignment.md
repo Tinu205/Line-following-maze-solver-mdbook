@@ -34,7 +34,7 @@ const int STBY = 6;
 const int sensorPins[5] = {A0, A1, A2, A3, A4};
 
 const int weights[5]    = {-7, -2, 0, 2, 7};
-// Black line reads LOW, white floor reads HIGH. Use the black/white readings
+// Black line gives a SMALL number, white floor a BIG number. Use the black/white readings
 // you wrote down in Task 3A to pick this number (halfway between them).
 const int THRESHOLD     = 0;   // TODO: replace 0 with YOUR threshold from Task 3A
 
@@ -107,7 +107,7 @@ void loop() {
 
   // TODO: write the bang-bang rules using onLine[0] ... onLine[4]
   //
-  //   if only the middle sensor sees the line (onLine[2])  -> go straight:
+  //   if the middle sensor sees the line (onLine[2])  -> go straight:
   //        drive(fastSpeed, fastSpeed);
   //   else if a LEFT sensor sees it (onLine[0] or onLine[1])  -> turn left:
   //        left wheel slow, right wheel fast

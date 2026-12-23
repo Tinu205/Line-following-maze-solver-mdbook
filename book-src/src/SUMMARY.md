@@ -11,6 +11,7 @@
     - [Functions](./Learning/Cpp/Functions.md)
     - [Arrays](./Learning/Cpp/Arrays.md)
     - [Putting It Together](./Learning/Cpp/PuttingItTogether.md)
+    - [C++ Extras for the Tasks](./Learning/Cpp/Extras.md)
   - [Introduction to Electronics](./Learning/Introductions%20to%20Electronics/index.md)
     - [What Are Electric Circuits](./Learning/Introductions%20to%20Electronics/What%20are%20Electric%20circuits/index.md)
       - [Types of Circuits](./Learning/Introductions%20to%20Electronics/What%20are%20Electric%20circuits/Types%20of%20circuits.md)

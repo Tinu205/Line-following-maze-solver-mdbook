@@ -18,7 +18,7 @@ Hello there, little explorers! I hope you have gone through introduction to C++,
     - Transistors
     - Integrated circuits and embedded systems
 
-Don't worry about the sheer quantity of things to learn. You can understand these concepts in a blink of an eye. Understanding these concepts is the first step to bring out the young Tony Stark inside you, so buckle up and get ready to learn and build cool stuff.
+Don't worry about how much there is to learn. Some of these ideas take a couple of reads, and that's completely normal. Take your time. Understanding these concepts is the first step to bring out the young Tony Stark inside you, so buckle up and get ready to learn and build cool stuff.
 
 - - -
 Let's dive into the first topic - [Electronic circuits](../Introductions%20to%20Electronics/What%20are%20Electric%20circuits/index.md)

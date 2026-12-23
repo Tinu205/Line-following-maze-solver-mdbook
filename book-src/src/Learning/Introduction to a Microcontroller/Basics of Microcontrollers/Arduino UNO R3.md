@@ -1,73 +1,83 @@
 ## Arduino UNO R3
 
+> **Note:** In this competition we use the [Arduino Nano](Arduino%20nano.md), which is basically a small Uno. This page is for background, so don't worry about remembering every detail.
+
 <div style="text-align:center;">
-    <img src="../../../Assets/Images/Arduino uno R3.jpg" width="250">
+    <img src="../../../Assets/Images/Arduino uno R3.jpg" alt="Arduino Uno R3 board" width="250">
 </div>
 
-- The Arduino Uno is a highly popular microcontroller board, renowned for its versatility and ease of use.
+- The Arduino Uno is a very popular microcontroller board. It is easy to use, which makes it great for beginners.
 
-- Key features include its integration of the ATmega328P microcontroller chip, which provides a reliable foundation for various electronic projects.
+- Its brain is the **ATmega328P** microcontroller chip (the same chip as on the Nano).
 
-- With a total of 32 pins, including 23 GPIO pins (20 available for user applications), the Uno offers extensive connectivity for both digital and analog input/output.
+- It has pins you can connect things to, like LEDs, buttons and sensors. Projects can be as simple as blinking an LED or as big as reading many sensors.
 
-- This makes it adaptable to a broad range of applications, from simple LED blinking to more complex sensor interfacing.
+- A USB cable is all you need to program it and power it.
 
-- As an 8-bit microcontroller, the Uno processes data in 8-bit chunks, making it well suited for a wide array of tasks.
-
-- Its straightforward design and extensive documentation make it particularly accessible for beginners in the world of electronics and programming.
-
-- The USB connectivity simplifies both programming and power supply, eliminating the need for external power sources.
-
-## Pin Description of Arduino Uno R3
+## Parts of the Arduino Uno R3
 <div style="text-align:center;">
-    <img src="../../../Assets/Images/Anatomy of Arduino.jpg" width="350">
+    <img src="../../../Assets/Images/Anatomy of Arduino.jpg" alt="Labelled parts of the Arduino Uno board" width="350">
 </div>
 
-- **Microcontroller:** The brain of the board. It is responsible for executing your program and controlling input and output devices. [ATmega328P]
+- **Microcontroller:** The brain of the board. It runs your program and controls the inputs and outputs. [ATmega328P]
 
-- **Digital Pins:** Configured as either high or low, allowing you to interface with digital sensors, LEDs, and other devices [D0 to D13 - 14 digital pins]
+- **Digital Pins:** Can be set HIGH or LOW. Used for LEDs, buttons and digital sensors. [D0 to D13, 14 digital pins]
 
-- **Analog Pins:** Read analog voltage signals from analog devices and sensors like temperature sensor, mic etc. [A0 to A5 - 6 analog pins]
+- **Analog Pins:** Read changing voltages from sensors, like a temperature sensor or a mic. [A0 to A5, 6 analog pins]
 
-- **Power Supply Pins:** Arduino boards have power supply pins for connecting power sources [Vin, 5v , 3.3v, GND]
+- **Power Pins:** For connecting power. [Vin, 5V, 3.3V, GND]
 
-- **USB Connector:** to connect to a computer to flash the program or for the Serial Communication.
+- **USB Connector:** Connects to a computer to upload your program and to talk to the computer (Serial Communication).
 
-- **PWM Pins:** 6 Digital Pins - marked by ~ sign - Producing analog-like output by varying the width of the pulse. PWM is often used for tasks such as controlling the brightness of LEDs or the speed of motors.
+- **Reset Button:** Restarts your program.
 
-- **USB Interface Chip:** Manages communication between the microcontroller and computer.
+<details>
+<summary>Go deeper: more Uno details (pin counts, PWM, clock, regulator, UART, I2C, SPI)</summary>
 
-- **Reset Button:** This button restarts your program running on the microcontroller. 
+**More about the board:**
 
-- **Crystal Oscillator:** Clock Signal usually 16MHz [provides precise timing]
+- With a total of 32 pins, including 23 GPIO pins (20 available for user applications), the Uno can connect to many digital and analog inputs and outputs. (GPIO means "General Purpose Input/Output".)
 
-- **Voltage Regulator:** Maintains stable power for the microcontroller and other components.
+- It is an 8-bit microcontroller, which means it processes data in 8-bit chunks.
 
-- **TX/RX LEDs:** Indicate data transmission over the serial communication interface.
+**More parts on the board:**
 
-## Pin Configuration of Arduino Uno R3
+- **PWM Pins:** 6 digital pins, marked by the ~ sign. They produce an analog-like output by changing the width of the pulse. PWM is often used to control the brightness of LEDs or the speed of motors.
+
+- **USB Interface Chip:** Manages communication between the microcontroller and the computer.
+
+- **Crystal Oscillator:** Gives the clock signal, usually 16 MHz [provides precise timing].
+
+- **Voltage Regulator:** Keeps the power steady for the microcontroller and other components.
+
+- **TX/RX LEDs:** Blink when data is sent or received over serial communication.
+
+### Pin Configuration of Arduino Uno R3
+
 <div style="text-align:center;">
-    <img src="../../../Assets/Images/Arduino pin out diagram.jpg" width="450">
+    <img src="../../../Assets/Images/Arduino pin out diagram.jpg" alt="Arduino Uno pin out diagram" width="450">
 </div>
 
 - **Power Pins:** Provide voltage and ground for external components. Vin accepts external power (7-12V), 5V and 3.3V supply regulated power, and GND is the ground reference.
 
-- **Reset:** Resets the microcontroller. It is useful for restarting code execution or troubleshooting erratic behavior in Arduino projects.
+- **Reset:** Resets the microcontroller. Useful for restarting the code or when the board behaves strangely.
 
-- **Digital Pins:** Handles digital signals (0 or 1). Used for both input and output, enabling communication with digital devices like sensors, LEDs, and switches.
+- **Digital Pins:** Handle digital signals (0 or 1). Used for both input and output, with devices like sensors, LEDs and switches.
 
-- **Analog Pins:** Reads analog voltage levels (0-5V). Ideal for interfacing with analog sensors, providing a continuous range of values for precise measurements in Arduino projects.
+- **Analog Pins:** Read analog voltage levels (0-5V). Good for analog sensors, giving a range of values instead of just on or off.
 
-- **PWM (Pulse Width Modulation) Pins:** Generates analog-like signals using digital pins. Useful for controlling devices like LEDs and motors, allowing variable output intensity or speed.
+- **PWM (Pulse Width Modulation) Pins:** Make analog-like signals using digital pins. Useful for controlling LEDs and motors, for example their brightness or speed.
 
-- **UART (Serial) Pins:** Enables serial communication. TX (transmit) sends data, and RX (receive) receives data. Crucial for communication between the Arduino and other devices.
+- **UART (Serial) Pins:** Used for serial communication. TX (transmit) sends data, and RX (receive) receives data.
 
-- **I2C (TWI - Two-Wire Interface):** Allows communication between multiple devices using only two wires (SDA and SCL). Ideal for connecting sensors, displays, and other peripherals in a network.
+- **I2C (TWI, Two-Wire Interface):** Lets many devices talk using only two wires (SDA and SCL). Good for sensors, displays and other add-ons.
 
-- **SPI (Serial Peripheral Interface):** Facilitates high-speed serial communication between the Arduino and peripherals (e.g., sensors, displays, and SD cards). Uses four pins: MISO, MOSI, SCK, and SS for device selection.
+- **SPI (Serial Peripheral Interface):** Fast serial communication between the Arduino and add-ons (for example sensors, displays and SD cards). Uses four pins: MISO, MOSI, SCK, and SS for choosing the device.
 
-Here's a structured representation of the overall 32 pins and their functionality on the Arduino Uno R3
+Here is a picture of all 32 pins and what they do on the Arduino Uno R3:
 
 <div style="text-align:center;">
-    <img src="../../../Assets/Images/Arduino UNO pin out.jpg" width="450">
+    <img src="../../../Assets/Images/Arduino UNO pin out.jpg" alt="Full pin out of the Arduino Uno R3" width="450">
 </div>
+
+</details>

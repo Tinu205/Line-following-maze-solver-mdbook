@@ -195,6 +195,6 @@ void loop() {
 }
 ```
 
-Now `drive(150, 150)` goes straight, `drive(-150, -150)` goes backward, and `drive(150, 60)` curves to the right. This is the same `setMotor()` and `drive()` you will find in the starter code for Tasks 3B to 6. There, `setMotor()` is written in a shorter way with `? :`, but it does exactly the same job.
+Now `drive(150, 150)` goes straight, `drive(-150, -150)` goes backward, and `drive(150, 60)` curves to the right. This is the same `setMotor()` and `drive()` you will find in the starter code for Tasks 3B to 6. There, `setMotor()` is written in a shorter way with `? :` (see [C++ Extras](../Cpp/Extras.md#decisions-in-one-line)), but it does exactly the same job.
 
 Now that you can drive both wheels, see [Motion Control](motion%20control.md) to learn how two motors move the whole robot.

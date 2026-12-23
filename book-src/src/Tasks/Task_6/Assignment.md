@@ -12,7 +12,7 @@ Copy this into the Arduino IDE. The **hardware section** at the top (pins, motor
 
 The main program, junction detection, creeping and dead-end handling are all done for you. You fill in three parts:
 
-1. **`followLine()`**: paste your PD controller from Task 5.
+1. **`followLine()`**: copy Steps 1 to 4 of your PD controller from Task 5, and put your tuned `Kp`, `Kd` and speeds in the SETTINGS section.
 2. **`spinToLine()`**: the two phases of a turn: leave the old line, then find the new one (see [Putting It Together, Step 4](../../Learning/Introduction%20to%20robotics/Putting%20It%20Together.md#step-4-turning-without-losing-the-line)).
 3. **`handleJunction()`**: choose `L`, `S`, `R` or `B` using LSRB (or RSLB).
 
@@ -87,6 +87,10 @@ void setupHardware() {
 // ======================================================================
 //  SETTINGS: tune these on your own track
 // ======================================================================
+float Kp         = 0.0;    // TODO: your best Kp from Task 5
+float Kd         = 0.0;    // TODO: your best Kd from Task 5
+int   baseSpeed  = 40;     // TODO: your base speed from Task 5
+int   maxSpeed   = 150;    // TODO: your max speed from Task 5
 int   turnSpeed  = 100;    // spin speed at a junction
 int   creepSpeed = 40;     // slow speed for creeping forward
 
@@ -101,7 +105,7 @@ const unsigned long JUNCTION_COOLDOWN_MS = 300;   // ignore junctions just after
 const int           JUNCTION_CONFIRM     = 2;     // see a junction twice before believing it
 const int           LOST_CONFIRM         = 3;     // lose the line 3 times before believing it
 
-float error = 0, lastError = 0;
+float error = 0, lastError = 0, derivative = 0;
 bool  stopped = false;
 int   junctionHits = 0, lostHits = 0;
 unsigned long lastJunction = 0, lastControl = 0;
@@ -134,9 +138,10 @@ void resetFollow() {
 //  YOUR PART 1: PD line following
 // ======================================================================
 void followLine() {
-  // TODO: paste your PD controller from Task 5 here
-  //       (Kp, Kd, error, derivative, correction and drive()).
-  //       Keep using lastError when count == 0.
+  // TODO: copy Steps 1 to 4 from inside your Task 5 loop() into here:
+  //       the error, the derivative, the correction and the drive(...) line.
+  //       Do NOT copy: handleSerial(), readSensors() (already done in loop()),
+  //       delay(5), or any variable declarations (they are already in SETTINGS above).
 }
 
 // ======================================================================

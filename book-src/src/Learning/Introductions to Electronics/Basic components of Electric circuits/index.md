@@ -4,30 +4,29 @@ Welcome, future electrical wizards! Let's embark on an electrifying adventure as
 
 ## Active and Passive Components
 
-Active and passive components are the foundational elements of electronic circuits.
+Electronic parts can be sorted into two simple groups: **active** and **passive**.
 
 **Active Components**
 
-These can control the flow of electricity and can boost (amplify) a signal.
+Active parts can **control** electricity or **boost** it. A small current going into them can control a much bigger current.
 
-Examples: transistors, ICs, and power sources like batteries and solar cells.
+Examples: transistors and ICs (integrated circuits, tiny chips with many parts inside).
 
-- Can provide power gain (a small signal controls a bigger one).
-- Actively control the flow of current.
-- Most need an external power source to work.
+- They need power from somewhere else (like a battery) to do their job.
 
 **Passive Components**
 
-These absorb, store or convert power, but cannot boost a signal.
+Passive parts just **resist**, **store** or **block** electricity. They cannot boost it.
 
 Examples: resistors, capacitors and inductors.
 
-- Act as loads in circuits.
-- Do not provide power gain.
-- Do not actively control the current flow.
-- Do not need an external power source to work.
+- They do not need their own power supply to work.
 
-Let's refer to the table below for various types of active and passive components.
+**What about batteries?**
+
+Batteries, solar cells and power supplies are **power sources**. They give energy to the whole circuit, so it's easiest to think of them as their own group. (Some books, like the table below, put batteries in the active column because they supply energy.)
+
+Let's look at the table below for more examples of active and passive components. Different books sort a few parts, like diodes and LEDs, differently, so don't worry if you see them in another group somewhere else.
 
 <div style="text-align:center;">
     <img src="../../../Assets/Images/active and passive.jpg" alt="Active vs passive components" width="450">

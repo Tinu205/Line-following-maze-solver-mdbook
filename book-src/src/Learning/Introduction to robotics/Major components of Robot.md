@@ -12,6 +12,27 @@ Every robot, from a toy to a factory machine, is built from a few key parts. Her
 - Common examples are cameras, distance sensors and infrared (IR) sensors.
 - **In our bot:** the **IR sensor array**. It shines infrared light on the floor and tells us which sensors are over the black line.
 
+### How does an IR sensor see the black line?
+
+Each of the 5 sensors has two tiny parts side by side: an **IR LED** that shines invisible infrared light down at the floor, and a **receiver** that measures how much of that light bounces back.
+
+- **White floor** bounces most of the light back, so the receiver sees a lot of light.
+- **Black line** soaks up (absorbs) most of the light, so very little comes back.
+
+The sensor turns "how much light came back" into a voltage, and the Arduino reads it with `analogRead()` as a number from 0 to 1023 (see [ADC](../Introduction%20to%20a%20Microcontroller/Arduino%20Interfacing/ADC.md)). On our sensor array:
+
+| Floor under the sensor | Reading |
+| --- | --- |
+| White | **big** number (for example around 900) |
+| Black line | **small** number (for example around 100) |
+
+To turn that into a simple yes/no, we pick a **threshold**: a dividing number halfway between the two, like `(900 + 100) / 2 = 500`.
+
+- Reading **below** the threshold → this sensor **sees the line** (1)
+- Reading **above** the threshold → this sensor **doesn't** (0)
+
+That 1 or 0 is what the [Arrays](../Cpp/Arrays.md) and [Bang-Bang](Bang%20bang%20controller.md) pages use. Your own numbers depend on your sensors, floor and lighting, which is why you measure them yourself in Task 3A.
+
 **2. Actuators**
 
 - Actuators turn the robot's decisions into physical action. Motors are the most common actuator.

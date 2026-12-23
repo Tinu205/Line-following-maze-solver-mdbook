@@ -14,7 +14,7 @@ When you read Arduino code, you will notice a handful of words again and again. 
 
 * **Data types** tell the Arduino what kind of data a variable holds:
   * `int` : whole numbers, such as `-5` or `300`
-  * `float` : decimal numbers, such as `3.14`
+  * `float` : decimal numbers, such as `3.14`. In C++ you met `double` for decimals. On the Arduino Nano, `float` and `double` are exactly the same, and Arduino code usually writes `float`.
   * `bool` : true or false (`boolean` is an Arduino alias for the same thing)
   * `byte` : a small whole number from 0 to 255
   * `long` : a bigger whole number than `int`

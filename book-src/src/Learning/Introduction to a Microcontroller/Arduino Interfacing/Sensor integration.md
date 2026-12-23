@@ -46,7 +46,7 @@ The `delay(100)` stops the Arduino from flooding the Serial Monitor with thousan
 
 >**Try it.** Run the code, then change the temperature of the thermistor in Velxio (or the light, if you use an LDR). Watch the raw number and the voltage change. Does the number go up or down when it gets hotter?
 
-The same code works for any analog sensor, such as a potentiometer or an LDR. The raw number is often all your robot needs: later, you will compare a sensor reading to a limit to decide what to do.
+The same code works for any analog sensor, such as a potentiometer or an LDR. The raw number is often all your robot needs: later, you will compare a sensor reading to a limit, called a **threshold**, to decide what to do. For example, your robot's IR sensors give a big number on the white floor and a small number on the black line, so "below the threshold" means "I see the line". See [How does an IR sensor see the black line?](../../Introduction%20to%20robotics/Major%20components%20of%20Robot.md#how-does-an-ir-sensor-see-the-black-line).
 
 ## Wrap-up
 

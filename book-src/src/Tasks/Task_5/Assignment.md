@@ -12,6 +12,8 @@ Copy this into the Arduino IDE. The **hardware section** at the top (pins, motor
 
 This sketch also lets you **tune while the bot runs**: open the Serial Monitor (115200 baud) and type `p25` to set `Kp` to 25, `d40` to set `Kd` to 40, `b100` for base speed, `m160` for max speed, or `x` to stop and start the motors. No need to upload again after every change! When you find good values, write them into the code.
 
+> **The cable stays plugged in while you tune.** Typing in the Serial Monitor needs the USB cable connected, so test on a short piece of track: hold the cable up loosely and walk alongside the bot, or pick the bot up, type the new value, then put it back on the line.
+
 ```cpp
 // Task 5: PD controller
 

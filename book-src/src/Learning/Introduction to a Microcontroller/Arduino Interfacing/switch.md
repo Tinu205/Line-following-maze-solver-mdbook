@@ -5,6 +5,8 @@ A switch is a simple yet essential electrical or electronic device used to contr
     <img src="../../../Assets/Images/Pull-up-and-Pull-down-Resistor.png" width="250">
 </div>
 
+> **Why do we need these resistors?** An input pin that isn't connected to anything is **floating**: like a door left unlatched in the wind, it swings randomly between HIGH and LOW, so your code reads nonsense. A **pull-up resistor** is like a gentle spring holding the door shut on HIGH until you press the button, which pulls it to LOW. A **pull-down resistor** is the same spring, but it holds the pin on LOW instead. (**VCC** just means the power supply's + side, 5 V on our Arduino.)
+
 **Pull-Up Resistor:**
 
 - In a pull-up configuration, the resistor is connected between the input pin of a microcontroller or other device and the VCC (power supply) line.

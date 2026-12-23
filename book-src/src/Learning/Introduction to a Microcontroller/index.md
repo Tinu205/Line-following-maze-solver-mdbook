@@ -22,7 +22,12 @@ Microcontrollers come in many shapes, sizes and strengths, and each is designed 
 
 - **Raspberry Pi Pico:** A small, low cost board built around a microcontroller chip (the RP2040), which you can program in C++ or MicroPython.
 
-> **Heads up:** Some popular boards are *not* microcontrollers. The **Raspberry Pi** (not the Pico) is a small, full computer on a single board. It is built around a microprocessor, runs an operating system like Linux, and is a "single board computer". Likewise, the chips inside phones and tablets are ARM *application processors*, which are much bigger and more powerful than the ARM microcontrollers mentioned above.
+<details>
+<summary>Go deeper: boards that are not microcontrollers</summary>
+
+Some popular boards are *not* microcontrollers. The **Raspberry Pi** (not the Pico) is a small, full computer on a single board. It is built around a microprocessor, runs an operating system like Linux, and is a "single board computer". Likewise, the chips inside phones and tablets are ARM *application processors*, which are much bigger and more powerful than the ARM microcontrollers mentioned above.
+
+</details>
 
 ### Arduino: a board, not a chip
 
@@ -35,12 +40,12 @@ Microcontrollers are compact chips with integrated processors, memory, and perip
 Whereas, microprocessors are more powerful, general purpose CPUs used in computers, requiring external components and suitable for diverse software applications.
 
 <div style="text-align:center;">
-    <img src="../../Assets/Images/mpmc.jpg" width="450">
+    <img src="../../Assets/Images/mpmc.jpg" alt="Microcontroller compared with a microprocessor" width="450">
 </div>
 
 The table below shows how the two differ on a few important factors:
 <div style="text-align:center;">
-    <img src="../../Assets/Images/Difference bet Microprocessor and controller.jpg" width="450">
+    <img src="../../Assets/Images/Difference bet Microprocessor and controller.jpg" alt="Table of differences between a microprocessor and a microcontroller" width="450">
 </div>
 
 ## What's in this section?
