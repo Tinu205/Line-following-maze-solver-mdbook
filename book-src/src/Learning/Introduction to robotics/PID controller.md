@@ -63,6 +63,12 @@ See how the correction shrinks as the error shrinks? That is the "proportional" 
 
 If `Kp` is too large, even a tiny error produces a huge correction, and the bot swings past the line, then swings back past it the other way. That's **overshoot**, and if it keeps happening you get oscillation (a wobble), smoother than Bang-Bang but still a wobble. If `Kp` is too low, the bot barely notices it's drifting and takes forever to correct.
 
+Here is a P controller (`Kp = 10`) on the same line as the [bang-bang](Bang%20bang%20controller.md#why-it-zig-zags) bot. It's smoother than bang-bang, but it still swings past the line.
+
+<div style="text-align:center;">
+    <img src="../../Assets/Gifs/p_demo.gif" alt="Animation: a robot using a P controller follows a curved line in smooth waves that keep crossing the line, while a panel shows the sensors, the error, the correction (Kp times error) and both wheel speeds" width="600">
+</div>
+
 ## Adding D: Damping the Wobble
 
 Even with a carefully tuned `Kp`, a plain P controller tends to overshoot, correct back, overshoot again, each swing a little smaller. That's because P only looks at the error *right now*. It can't tell "I'm about to reach the line, ease up" from "I'm still far away, keep going."
@@ -81,6 +87,12 @@ Continuing our example with `Kd = 5`. In cycle 1 the error was 2, and in cycle 2
 - `correction = 10 x 1 + 5 x (-1) = 5`
 
 Without D the correction would be 10, now it is only 5. D is pulling back like a brake as the bot approaches the line. Think of easing off the accelerator as you see a red light ahead, instead of slamming the brakes at the last moment.
+
+Same `Kp`, plus `Kd`: the wobble dies out and the bot rides the line.
+
+<div style="text-align:center;">
+    <img src="../../Assets/Gifs/pd_demo.gif" alt="Animation: a robot using a PD controller makes one small correction back onto a curved line and then follows it smoothly, while a panel shows the sensors, the error, the change in error, the correction and both wheel speeds" width="600">
+</div>
 
 (The loop should run at a steady speed, so that "difference between two readings" always means the same amount of time.)
 

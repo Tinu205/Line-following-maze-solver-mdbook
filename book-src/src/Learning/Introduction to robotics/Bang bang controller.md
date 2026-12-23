@@ -93,6 +93,12 @@ Bang-bang only asks **which side** the line is on. It never asks **how far**.
 
 So even a tiny drift gets a big correction. The bot swings past the line, sees it on the other side, swings back, and overshoots again. That back-and-forth is the zig-zag you'll see in Task 4.
 
+<div style="text-align:center;">
+    <img src="../../Assets/Gifs/bangbang_demo.gif" alt="Animation: a robot using bang-bang control zig-zags up a curved black line, swinging past the line on each side, while a panel shows which sensors see the line, the action (straight, turn left, turn right) and the speed of each wheel" width="600">
+</div>
+
+Watch the panel on the right: the bot reacts a split second *after* the sensors change. Real robots do this too, which makes the overshoot even bigger.
+
 ### Think about it
 
 1. What happens if you set `slowSpeed = 0`? (Hint: one wheel stops completely. Are the turns gentler or sharper?)
