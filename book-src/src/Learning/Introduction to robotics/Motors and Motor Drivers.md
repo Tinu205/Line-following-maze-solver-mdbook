@@ -6,6 +6,10 @@ A motor turns electrical energy into motion. It's the "muscle" of a robot. In th
 
 ### DC Motors (Brushed)
 
+<div style="text-align:center;">
+    <img src="../../Assets/Images/n20_motor.png" alt="An N20 micro metal gear motor: a small DC brushed motor with a brass gearbox on the front" width="350">
+</div>
+
 - The simplest and cheapest motor, and the most common one in beginner robot kits. **Our bot uses two of these.**
 - It has just **two wires**. Connect them to a battery and the shaft spins.
 - **Swap the two wires (reverse the polarity) and it spins the other way.**
@@ -16,15 +20,28 @@ A motor turns electrical energy into motion. It's the "muscle" of a robot. In th
 
 ### Brushless DC Motors (BLDC)
 
+<div style="text-align:center;">
+    <img src="../../Assets/Images/bldc_motor.png" alt="A brushless DC motor with three wires (yellow, black, red) coming out of it" width="350">
+</div>
+
 - Do the same job as a brushed motor, but use electronics instead of brushes.
+- Look at the wires: a BLDC motor has **three**, a brushed DC motor has only two.
 - More efficient and longer lasting, but they need a special driver called an **ESC (Electronic Speed Controller)**. You'll find them in drones.
 
 ### Servo Motors
+
+<div style="text-align:center;">
+    <img src="../../Assets/Images/servo_motor.png" alt="A small blue SG90 micro servo motor with three wires (brown, red, orange) ending in a plug" width="350">
+</div>
 
 - Built to turn to a particular **angle** (for example "go to 90 degrees") and hold it, rather than spin continuously.
 - Used for steering, grippers and robot arms.
 
 ### Stepper Motors
+
+<div style="text-align:center;">
+    <img src="../../Assets/Images/stepper_motor.png" alt="A black, square-bodied stepper motor with a metal shaft and four coloured wires" width="300">
+</div>
 
 - Move in small, fixed "steps", so you can command an exact number of steps.
 - Common in 3D printers.
